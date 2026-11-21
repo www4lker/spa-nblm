@@ -840,7 +840,7 @@ function envelopeChat(texto,ligado,lang){
    "chat" os herdam do system prompt e não devem repeti-los.
    Cópia replicada em dossie.html, lab.html e studio.html: as páginas são
    standalone, sem build. Ao editar uma, edite as três. */
-const CITACAO_ESCRITA=`<citacao>Abra com a seção Fontes: uma linha por fonte usada, ETIQUETA — nome-arquivo.ext, cap. X(.Y). A etiqueta é o sobrenome do autor em maiúsculas, ou palavras do título quando não houver autor, e não muda. No corpo, cada afirmação leva ETIQUETA [n] na mesma frase, sem repetir arquivo nem capítulo. Nunca remova o [n]: é ele que gera o link clicável. Em trecho contínuo da mesma fonte, cite só na primeira frase.</citacao>`;
+const CITACAO_ESCRITA=`<citacao>Abra com a seção Fontes: uma linha por fonte usada, ETIQUETA — nome-arquivo.ext, cap. X(.Y). A etiqueta é o sobrenome do autor em maiúsculas, ou palavras do título quando não houver autor, e não muda. No corpo, cada afirmação leva ETIQUETA [n] na mesma frase, sem repetir o arquivo. Se o texto usar mais de um capítulo da mesma fonte, acrescente o capítulo: ETIQUETA, cap. X [n]. Nunca remova o [n]: é ele que gera o link clicável. Em trecho contínuo da mesma fonte, cite só na primeira frase.</citacao>`;
 
 /* Em áudio não há índice clicável nem seção a consultar: a atribuição precisa
    caber na fala, ou o apresentador lê "colchete um" em voz alta. */
