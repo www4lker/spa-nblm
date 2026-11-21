@@ -685,7 +685,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:fo
 </script>
 <style id="oficina-unificado">
 /* Oficina NLM — camada "papel e petróleo". Bloco idêntico em index, suite,
-   dossie, lab, studio e revisao; ao alterar, replicar nas seis páginas. */
+   dossie, lab, studio, editorial e revisao; ao alterar, replicar em todas. */
 .nlm-nav{background:var(--suite-sheet,#fffdf8)!important;border-bottom:1px solid var(--suite-line,#d8d2c5)!important;font:500 13px/1 Inter,ui-sans-serif,system-ui,sans-serif!important;height:44px!important;gap:2px!important}
 .nlm-nav a{color:var(--suite-muted,#657186)!important;padding:13px 10px 11px!important;border-radius:0!important;border-bottom:2px solid transparent;background:none!important}
 .nlm-nav a:hover{color:var(--suite-ink,#17243a)!important}
@@ -694,6 +694,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:fo
 .nlm-nav .nlm-clear{margin-left:auto;background:none;border:1px solid transparent;border-radius:5px;padding:5px 10px;font:500 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;color:var(--suite-muted,#657186);cursor:pointer;min-height:0}
 .nlm-nav .nlm-clear:hover{color:var(--suite-ink,#17243a);border-color:var(--suite-line,#d8d2c5)}
 .nlm-nav .nlm-clear.armado{color:var(--suite-danger,#a7443d);border-color:var(--suite-danger,#a7443d)}
+/* Celular: a barra rola dentro dela, e a página não rola para o lado */
+@media (max-width:600px){.nlm-nav{overflow-x:auto;scrollbar-width:none;padding:0 8px!important}.nlm-nav a,.nlm-nav .nlm-clear{white-space:nowrap;flex-shrink:0}.nlm-nav a{padding:13px 7px 11px!important}.nlm-nav .nlm-home{padding:6px 10px 6px 2px!important;margin-right:4px!important}}
 /* Laboratório */
 .template-btn,.template-btn.inter{background:var(--suite-sheet)!important;border-color:var(--suite-line)!important;color:var(--suite-ink)!important}
 .template-btn.active,.template-btn.inter.active{background:var(--suite-accent-soft)!important;border-color:var(--suite-accent)!important}
@@ -723,19 +725,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:fo
 .chat-env input{margin:0;width:14px;height:14px;accent-color:var(--suite-accent,#245b78);cursor:pointer}
 .chat-env[hidden]{display:none}
 </style>
-<style id="despacho">
-/* Opções do caminho "pelo chat". Só desta página. */
-#via, .despacho-opcoes select { width: 100%; padding: .5rem .6rem; font: inherit; border-radius: 6px; }
-.despacho-opcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem 1rem; margin-top: .85rem; padding: .85rem 1rem; border: 1px solid var(--suite-line); border-radius: 8px; }
-.despacho-opcoes[hidden], .despacho-opcoes label[hidden] { display: none; }
-.despacho-opcoes label { margin: 0; }
-.despacho-opcoes label > span { display: block; margin-bottom: .3rem; }
-.despacho-dica { grid-column: 1 / -1; margin: 0; font-size: .82rem; color: var(--suite-ink-2); }
-</style>
 </head>
 
 <body>
-<nav class="nlm-nav"><a class="nlm-home" href="index.html">Oficina ↗</a><a href="suite.html">Suite</a><a href="dossie.html">Dossiê</a><a href="lab.html">Lab</a><a href="studio.html" class="nlm-active">Studio</a><div class="nlm-lang"><button class="nlm-lang-btn nlm-lang-on" id="nlm-btn-pt" onclick="setLang('pt')">PT</button><button class="nlm-lang-btn" id="nlm-btn-en" onclick="setLang('en')">EN</button></div><button class="nlm-clear" type="button" onclick="limparCampos(this)" title="Apaga o texto digitado nesta página">Limpar campos</button></nav>
+<nav class="nlm-nav"><a class="nlm-home" href="index.html">Oficina ↗</a><a href="suite.html">Suite</a><a href="dossie.html">Dossiê</a><a href="lab.html">Lab</a><a href="studio.html" class="nlm-active">Studio</a><a href="editorial.html">Editorial</a><div class="nlm-lang"><button class="nlm-lang-btn nlm-lang-on" id="nlm-btn-pt" onclick="setLang('pt')">PT</button><button class="nlm-lang-btn" id="nlm-btn-en" onclick="setLang('en')">EN</button></div><button class="nlm-clear" type="button" onclick="limparCampos(this)" title="Apaga o texto digitado nesta página">Limpar campos</button></nav>
 <style>.lang-switch,.lang-btn-group,#btnEN,#btnPT{display:none!important}</style>
 
     
@@ -769,46 +762,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:fo
                 </label>
                 <textarea id="customFocus" rows="3"
                     placeholder="E.g.: what connects to your research project; a specific term or debate you want prioritised; the disciplinary context of the sources…"></textarea>
-            </div>
-
-            <!-- Caminho até o Studio: direto no artefato ou despachado pelo chat. -->
-            <div class="input-section">
-                <label for="via"><span id="lbl-via">Como o pedido chega ao Studio</span></label>
-                <select id="via" onchange="atualizarVia()">
-                    <option value="studio" id="opt-via-studio">Direto: no campo do artefato</option>
-                    <option value="chat" id="opt-via-chat">Pelo chat: o chat cria no Studio</option>
-                </select>
-                <div class="despacho-opcoes" id="despacho-opcoes" hidden>
-                    <label><span id="lbl-unidade">Quantos artefatos</span>
-                        <select id="unidade" onchange="atualizarVia()">
-                            <option value="unica" id="opt-unidade-unica">Um, para as fontes marcadas</option>
-                            <option value="capitulo" id="opt-unidade-capitulo">Um por capítulo ou seção</option>
-                        </select></label>
-                    <label><span id="lbl-execucao">Antes de criar</span>
-                        <select id="execucao" onchange="atualizarVia()">
-                            <option value="direto" id="opt-execucao-direto">Criar direto, sem confirmar</option>
-                            <option value="confirmar" id="opt-execucao-confirmar">Listar e esperar meu ok</option>
-                        </select></label>
-                    <label><span id="lbl-tipo">Artefato</span>
-                        <select id="tipo" onchange="atualizarVia()">
-                            <option value="relatorio" id="opt-tipo-relatorio">Relatório</option>
-                            <option value="audio" id="opt-tipo-audio">Resumo em Áudio</option>
-                        </select></label>
-                    <label id="campo-formato" hidden><span id="lbl-formato">Formato do áudio</span>
-                        <select id="formato" onchange="atualizarVia()">
-                            <option value="aprofundado">Aprofundado (Deep Dive)</option>
-                            <option value="breve">Breve (Brief)</option>
-                            <option value="critica">Crítica (Critique)</option>
-                            <option value="debate">Debate</option>
-                        </select></label>
-                    <label id="campo-duracao" hidden><span id="lbl-duracao">Duração</span>
-                        <select id="duracao" onchange="atualizarVia()">
-                            <option value="padrao" id="opt-duracao-padrao">Padrão</option>
-                            <option value="curta" id="opt-duracao-curta">Mais curta</option>
-                            <option value="longa" id="opt-duracao-longa">Mais longa</option>
-                        </select></label>
-                    <p class="despacho-dica" id="despacho-dica"></p>
-                </div>
             </div>
 
             <!-- Guardrail detail (expandable) -->
@@ -858,8 +811,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:fo
    roda outro modelo, mais rápido e de qualidade inferior. Prompts com
    destino "studio" carregam os guardrails inline; prompts com destino
    "chat" os herdam do system prompt e não devem repeti-los.
-   Cópia replicada em dossie.html, lab.html e studio.html: as páginas são
-   standalone, sem build. Ao editar uma, edite as três. */
+   Cópia replicada em dossie.html, lab.html, studio.html e editorial.html:
+   as páginas são standalone, sem build. Ao editar uma, edite as quatro. */
 const CITACAO_ESCRITA=`<citacao>Abra com a seção Fontes: uma linha por fonte usada, ETIQUETA — nome-arquivo.ext, cap. X(.Y). A etiqueta é o sobrenome do autor em maiúsculas, ou palavras do título quando não houver autor, e não muda. No corpo, cada afirmação leva ETIQUETA [n] na mesma frase, sem repetir o arquivo. Se o texto usar mais de um capítulo da mesma fonte, acrescente o capítulo: ETIQUETA, cap. X [n]. Nunca remova o [n]: é ele que gera o link clicável. Em trecho contínuo da mesma fonte, cite só na primeira frase.</citacao>`;
 
 /* Em áudio não há índice clicável nem seção a consultar: a atribuição precisa
@@ -1181,7 +1134,6 @@ The assumed reader is educated and tolerant of density. Do not simplify to pleas
             document.getElementById('lbl-output').textContent = t.lblOutput;
             document.getElementById('copyText').textContent = t.copy;
             document.getElementById('footnote').innerHTML = t.footnote;
-            aplicarRotulosVia();
 
             // Guardrail list
             const gl = document.getElementById('gr-list');
@@ -1235,127 +1187,8 @@ The assumed reader is educated and tolerant of density. Do not simplify to pleas
         function esc(value) { return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
         /* Os três modos são artefatos do painel Studio, que não herda o campo Custom
-           Instructions: todo prompt daqui carrega guardrails, por qualquer caminho.
-           Dois caminhos até o Studio:
-           - direto: o texto vai ao campo de personalização do artefato (teto 5.000);
-           - pelo chat: o texto vai ao chat, que cria os artefatos no Studio (teto
-             4.000). O modelo do artefato segue inteiro dentro de <modelo>, já com os
-             guardrails, porque o artefato criado pelo chat também não herda as
-             Custom Instructions. O bloco <despacho> diz ao chat o que criar.
-           Mecanismo do despacho ainda não verificado: ver o planejamento de
-           2026-11-21 (despacho-studio-pelo-chat) em Notebooklm-central. */
-        function valorDe(id, padrao) { return document.getElementById(id).value || padrao; }
-        function via() { return valorDe('via', 'studio'); }
-
-        const DESPACHO = {
-            pt: {
-                rotulos: {
-                    'lbl-via': 'Como o pedido chega ao Studio',
-                    'opt-via-studio': 'Direto: no campo do artefato',
-                    'opt-via-chat': 'Pelo chat: o chat cria no Studio',
-                    'lbl-unidade': 'Quantos artefatos',
-                    'opt-unidade-unica': 'Um, para as fontes marcadas',
-                    'opt-unidade-capitulo': 'Um por capítulo ou seção',
-                    'lbl-execucao': 'Antes de criar',
-                    'opt-execucao-direto': 'Criar direto, sem confirmar',
-                    'opt-execucao-confirmar': 'Listar e esperar meu ok',
-                    'lbl-tipo': 'Artefato',
-                    'opt-tipo-relatorio': 'Relatório',
-                    'opt-tipo-audio': 'Resumo em Áudio',
-                    'lbl-formato': 'Formato do áudio',
-                    'lbl-duracao': 'Duração',
-                    'opt-duracao-padrao': 'Padrão',
-                    'opt-duracao-curta': 'Mais curta',
-                    'opt-duracao-longa': 'Mais longa',
-                    'despacho-dica': 'Cole no chat, não no Studio. Quando o artefato oferecer “Ver comando e fontes”, confira ali se o comando levou o modelo inteiro.'
-                },
-                formatos: { aprofundado: 'Aprofundado (Deep Dive)', breve: 'Breve (Brief)', critica: 'Crítica (Critique)', debate: 'Debate' },
-                duracoes: { padrao: 'Padrão', curta: 'Mais curta', longa: 'Mais longa' },
-                tarefa: (o, nome) => 'Crie no Studio '
-                    + (o.tipo === 'audio' ? 'um Resumo em Áudio' : `um relatório "${nome}"`)
-                    + (o.unidade === 'capitulo' ? ' para cada capítulo (ou seção) das fontes marcadas, na ordem do sumário' : ' para as fontes marcadas')
-                    + ', com o <modelo> como personalização.',
-                nomes: 'Nome de cada um: "NN — título exato do capítulo".',
-                parametros: (f, d) => `Formato: ${f}. Duração: ${d}. Já decididos: não pergunte.`,
-                execDireto: 'Agora, neste turno, sem plano prévio nem confirmação. Crie todos sem parar.',
-                execAudio: 'Se a ferramenta não aceitar todos, crie os que puder e liste os que faltaram.',
-                execConfirmar: 'Liste antes os artefatos, com os nomes, e espere meu ok. Depois, crie todos no mesmo turno, sem parar.',
-                repasse: 'Copie o <modelo> inteiro, sem resumir, reescrever nem cortar regras.',
-                repasseCap: 'Entre um artefato e outro só muda o <escopo>: o título exato do capítulo, sem descrever o conteúdo.',
-                fonteUnica: '"Fontes", no modelo, são os autores e tradições que o capítulo discute, como ele os apresenta; relação com a obra, só a que a fonte declara.',
-                escrita: 'Leia as fontes antes e grave o texto completo, com as citações.',
-                chat: 'No chat, só uma linha por artefato, com o nome.',
-                escopo: '[título exato do capítulo]'
-            },
-            en: {
-                rotulos: {
-                    'lbl-via': 'How the request reaches the Studio',
-                    'opt-via-studio': 'Direct: in the artifact’s field',
-                    'opt-via-chat': 'Via chat: the chat creates them',
-                    'lbl-unidade': 'How many artifacts',
-                    'opt-unidade-unica': 'One, for the selected sources',
-                    'opt-unidade-capitulo': 'One per chapter or section',
-                    'lbl-execucao': 'Before creating',
-                    'opt-execucao-direto': 'Create right away',
-                    'opt-execucao-confirmar': 'List them and wait for my ok',
-                    'lbl-tipo': 'Artifact',
-                    'opt-tipo-relatorio': 'Report',
-                    'opt-tipo-audio': 'Audio Overview',
-                    'lbl-formato': 'Audio format',
-                    'lbl-duracao': 'Length',
-                    'opt-duracao-padrao': 'Default',
-                    'opt-duracao-curta': 'Shorter',
-                    'opt-duracao-longa': 'Longer',
-                    'despacho-dica': 'Paste into the chat, not the Studio. When the artifact offers “View prompt and sources”, check there that the command carried the whole template.'
-                },
-                formatos: { aprofundado: 'Deep Dive', breve: 'Brief', critica: 'Critique', debate: 'Debate' },
-                duracoes: { padrao: 'Default', curta: 'Shorter', longa: 'Longer' },
-                tarefa: (o, nome) => 'In the Studio, create '
-                    + (o.tipo === 'audio' ? 'an Audio Overview' : `a "${nome}" report`)
-                    + (o.unidade === 'capitulo' ? ' for each chapter (or section) of the selected sources, in table-of-contents order' : ' for the selected sources')
-                    + ', with the <modelo> as customisation.',
-                nomes: 'Name each one "NN — exact chapter title".',
-                parametros: (f, d) => `Format: ${f}. Length: ${d}. Already decided: do not ask.`,
-                execDireto: 'Now, in this turn, with no prior plan and no confirmation. Create all of them without stopping.',
-                execAudio: 'If the tool does not accept all of them, create what you can and list the missing ones.',
-                execConfirmar: 'First list the artifacts, with their names, and wait for my ok. Then create all of them in the same turn, without stopping.',
-                repasse: 'Copy the whole <modelo>, without summarising, rewriting or dropping rules.',
-                repasseCap: 'Between artifacts only the <escopo> changes: the exact chapter title, without describing the content.',
-                fonteUnica: '"Sources", in the template, are the authors and traditions the chapter discusses, as it presents them; relation to the work only as the source states it.',
-                escrita: 'Read the sources first and save the complete text, with citations.',
-                chat: 'In the chat, only one line per artifact, with its name.',
-                escopo: '[exact chapter title]'
-            }
-        };
-
-        function opcoesDespacho() {
-            return {
-                unidade: valorDe('unidade', 'unica'),
-                execucao: valorDe('execucao', 'direto'),
-                tipo: valorDe('tipo', 'relatorio'),
-                formato: valorDe('formato', 'aprofundado'),
-                duracao: valorDe('duracao', 'padrao')
-            };
-        }
-
-        /* Bloco que instrui o chat. Cada parte só entra quando a escolha a pede:
-           nomes e <fonte_unica> só por capítulo, parâmetros só em áudio,
-           <escrita> só em relatório. */
-        function blocoDespacho(o, nomeModo) {
-            const d = DESPACHO[lang];
-            const porCap = o.unidade === 'capitulo', audio = o.tipo === 'audio';
-            const exec = o.execucao === 'confirmar' ? d.execConfirmar
-                : d.execDireto + (audio ? ' ' + d.execAudio : '');
-            const partes = [`<tarefa>${d.tarefa(o, nomeModo)}</tarefa>`];
-            if (porCap) partes.push(`<nomes>${d.nomes}</nomes>`);
-            if (audio) partes.push(`<parametros>${d.parametros(d.formatos[o.formato], d.duracoes[o.duracao])}</parametros>`);
-            partes.push(`<execucao>${exec}</execucao>`);
-            partes.push(`<repasse>${d.repasse}${porCap ? ' ' + d.repasseCap : ''}</repasse>`);
-            if (porCap) partes.push(`<fonte_unica>${d.fonteUnica}</fonte_unica>`);
-            if (!audio) partes.push(`<escrita>${d.escrita}</escrita>`);
-            partes.push(`<chat>${d.chat}</chat>`);
-            return tagXml('despacho', partes.join('\n'));
-        }
+           Instructions. Destino fixo: studio — todo prompt daqui carrega guardrails. */
+        const DESTINO = 'studio';
 
         function buildPrompt() {
             const t = i18n[lang];
@@ -1364,31 +1197,7 @@ The assumed reader is educated and tolerant of density. Do not simplify to pleas
             const focus = document.getElementById('customFocus').value.trim();
             const partes = [mode.prompt];
             if (focus) partes.push(tagXml('foco', esc(focus)));
-            const corpo = tagXml(mode.raiz || mode.id, partes.join('\n\n'));
-            if (via() !== 'chat') return comGuardrails(corpo, 'studio');
-            // Pelo chat: os guardrails seguem dentro do <modelo>, como no caminho direto.
-            const o = opcoesDespacho();
-            const escopo = o.unidade === 'capitulo' ? `<escopo>${DESPACHO[lang].escopo}</escopo>\n\n` : '';
-            const modelo = escopo + comGuardrails(corpo, 'studio', { falada: o.tipo === 'audio' });
-            // <modelo> sem recuo: no teto de 4.000, o recuo de cada linha custa ~100 caracteres.
-            return blocoDespacho(o, mode.name) + '\n\n<modelo>\n' + modelo + '\n</modelo>';
-        }
-
-        // Mostra as opções do despacho só pelo chat, e formato/duração só em áudio.
-        function atualizarVia() {
-            const peloChat = via() === 'chat';
-            const audio = valorDe('tipo', 'relatorio') === 'audio';
-            document.getElementById('despacho-opcoes').hidden = !peloChat;
-            document.getElementById('campo-formato').hidden = !audio;
-            document.getElementById('campo-duracao').hidden = !audio;
-            if (document.getElementById('outputCard').style.display === 'block') generate();
-        }
-
-        function aplicarRotulosVia() {
-            const d = DESPACHO[lang];
-            for (const [id, txt] of Object.entries(d.rotulos)) document.getElementById(id).textContent = txt;
-            const sel = document.getElementById('formato');
-            for (const op of sel.options || []) op.textContent = d.formatos[op.value];
+            return comGuardrails(tagXml(mode.raiz || mode.id, partes.join('\n\n')), DESTINO);
         }
 
         // ── Generate ──────────────────────────────────────────────────────────────────
@@ -1400,7 +1209,7 @@ The assumed reader is educated and tolerant of density. Do not simplify to pleas
 
             const n = prompt.length;
             const cc = document.getElementById('charCount');
-            cc.innerHTML = medidorHtml(n, via() === 'chat' ? 'chat' : 'studio');
+            cc.innerHTML = medidorHtml(n, DESTINO);
 
             const card = document.getElementById('outputCard');
             card.style.display = 'block';
@@ -1447,13 +1256,6 @@ The assumed reader is educated and tolerant of density. Do not simplify to pleas
   if(sm)selectMode(sm);
   if(sf)document.getElementById('customFocus').value=sf;
   if(sg==='true')toggleGrDetail();
-  // Caminho até o Studio e opções do despacho.
-  for(const id of ['via','unidade','execucao','tipo','formato','duracao']){
-    const el=document.getElementById(id),v=localStorage.getItem(K+'.'+id);
-    if(v&&[...(el.options||[])].some(o=>o.value===v))el.value=v;
-    el.addEventListener('change',()=>localStorage.setItem(K+'.'+id,el.value));
-  }
-  atualizarVia();
 })();
 </script>
 <script id="oficina-limpar">

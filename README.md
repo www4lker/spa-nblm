@@ -64,6 +64,12 @@ Parece detalhe, mas é o que permite trabalhar com controle:
    a saída é áudio.
 4. **Prompt Studio.** Formatos do painel Studio (documento de briefing, guia
    de estudo, ensaio) com as regras embutidas.
+5. **Editorial.** Uma obra examinada pelas suas divisões (parte, capítulo,
+   seção, subseção): resumo, guia de estudo, sumário analítico, fichamento e
+   mapa do argumento. No modo rápido, um prompt ao chat cria um artefato por
+   unidade no Studio; no passo a passo, o chat lista as unidades, você
+   escolhe quais, e a página gera um prompt do Studio para cada uma. Todo
+   prompt cabe em 4.000 caracteres.
 
 Para usar, abra a página, preencha os campos, copie o prompt e cole no campo
 indicado do NotebookLM. As páginas não enviam nada a lugar nenhum: são HTML

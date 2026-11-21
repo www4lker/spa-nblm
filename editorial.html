@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editorial · Oficina NLM</title>
+    <style>
+        :root {
+            --bg: #1a1a2e;
+            --surface: #16213e;
+            --surface2: #1e1e3a;
+            --border: #2a2a4a;
+            --border-hi: #3b2d6b;
+            --text: #e0e0e0;
+            --text-muted: #a0a0b8;
+            --text-dim: #6b6b8a;
+            --text-label: #c8c8d8;
+            --accent: #7c3aed;
+            --accent-dark: #6d28d9;
+            --accent-soft: rgba(124, 58, 237, .15);
+            --accent-glow: rgba(124, 58, 237, .4);
+            --inter: #a78bfa;
+            --inter-bg: #1e1845;
+            --inter-border: #3b2d6b;
+            --green: #059669;
+            --green-soft: rgba(5, 150, 105, .15);
+            --green-border: rgba(5, 150, 105, .4);
+            --amber: #f59e0b;
+            --warning: #f87171;
+            --output-bg: #121228;
+            --shadow1: 0 1px 3px rgba(0, 0, 0, .4), 0 2px 6px 1px rgba(0, 0, 0, .25);
+            --shadow2: 0 2px 6px rgba(0, 0, 0, .4), 0 6px 16px 4px rgba(124, 58, 237, .1);
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #f4f4f8;
+                --surface: #ffffff;
+                --surface2: #f0f0f6;
+                --border: #d4d4e8;
+                --border-hi: #c4b5fd;
+                --text: #1a1a2e;
+                --text-muted: #5a5a7a;
+                --text-dim: #9090b0;
+                --text-label: #3a3a5a;
+                --accent: #7c3aed;
+                --accent-dark: #6d28d9;
+                --accent-soft: rgba(124, 58, 237, .1);
+                --accent-glow: rgba(124, 58, 237, .35);
+                --inter: #6d28d9;
+                --inter-bg: #f3f0ff;
+                --inter-border: #c4b5fd;
+                --green: #059669;
+                --green-soft: rgba(5, 150, 105, .08);
+                --green-border: rgba(5, 150, 105, .35);
+                --amber: #d97706;
+                --warning: #dc2626;
+                --output-bg: #f8f8fc;
+                --shadow1: 0 1px 3px rgba(0, 0, 0, .08), 0 2px 6px 1px rgba(0, 0, 0, .05);
+                --shadow2: 0 2px 6px rgba(0, 0, 0, .08), 0 6px 16px 4px rgba(124, 58, 237, .08);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            color: var(--text);
+            padding: 2rem 1rem;
+            transition: background .2s, color .2s;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        /* ── HEADER ─────────────────────────────────────── */
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .lang-switcher {
+            display: inline-flex;
+            gap: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+
+        .lang-btn {
+            background: var(--surface2);
+            border: none;
+            padding: .4rem .9rem;
+            font-size: .8rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-family: inherit;
+            transition: all .18s;
+            letter-spacing: .3px;
+        }
+
+        .lang-btn:first-child {
+            border-right: 1px solid var(--border);
+        }
+
+        .lang-btn.active {
+            background: var(--inter-bg);
+            color: var(--inter);
+            border-color: var(--inter-border);
+        }
+
+        .lang-btn:hover:not(.active) {
+            filter: brightness(1.1);
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            margin-bottom: .4rem;
+            letter-spacing: -.5px;
+        }
+
+        .header p {
+            font-size: .93rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        /* ── GUARDRAIL BADGE ────────────────────────────── */
+        .guardrail-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .45rem 1rem;
+            border-radius: 20px;
+            background: var(--green-soft);
+            border: 1px solid var(--green-border);
+            font-size: .78rem;
+            font-weight: 600;
+            color: var(--green);
+            letter-spacing: .3px;
+        }
+
+        .guardrail-badge .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .4;
+            }
+        }
+
+        /* ── CARD ───────────────────────────────────────── */
+        .card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.75rem;
+            box-shadow: var(--shadow1);
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            transition: box-shadow .2s;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow2);
+        }
+
+        /* ── MODE CARDS ─────────────────────────────────── */
+        .modes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: .5rem;
+        }
+
+        .mode-card {
+            background: var(--surface2);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem 1rem;
+            cursor: pointer;
+            transition: all .22s;
+            text-align: left;
+            font-family: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: .6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mode-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, .12), transparent 70%);
+            opacity: 0;
+            transition: opacity .22s;
+        }
+
+        .mode-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(124, 58, 237, .15);
+        }
+
+        .mode-card:hover::after {
+            opacity: 1;
+        }
+
+        .mode-card.active {
+            background: linear-gradient(135deg, #2d1b69 0%, #1e1145 100%);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent), 0 4px 20px rgba(124, 58, 237, .2);
+        }
+
+        .mode-card.active::after {
+            opacity: 1;
+        }
+
+        .mode-icon {
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+
+        .mode-name {
+            font-size: .88rem;
+            font-weight: 600;
+            color: var(--text-label);
+            line-height: 1.3;
+        }
+
+        .mode-card.active .mode-name {
+            color: var(--inter);
+        }
+
+        .mode-desc {
+            font-size: .75rem;
+            color: var(--text-dim);
+            line-height: 1.55;
+        }
+
+        .mode-card.active .mode-desc {
+            color: rgba(167, 139, 250, .7);
+        }
+
+        .mode-check {
+            position: absolute;
+            top: .65rem;
+            right: .65rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .mode-card.active .mode-check {
+            display: flex;
+        }
+
+        /* ── FOCUS AREA ─────────────────────────────────── */
+        .input-section {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: .45rem;
+            font-weight: 500;
+            color: var(--text-label);
+            font-size: .88rem;
+        }
+
+        label .sublabel {
+            color: var(--text-dim);
+            font-weight: 400;
+            font-size: .8rem;
+            margin-left: .4rem;
+        }
+
+        textarea {
+            width: 100%;
+            padding: .7rem .85rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: .9rem;
+            font-family: inherit;
+            background: var(--surface2);
+            color: var(--text);
+            resize: vertical;
+            min-height: 72px;
+            transition: border-color .2s, box-shadow .2s;
+            line-height: 1.55;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        textarea::placeholder {
+            color: var(--text-dim);
+        }
+
+        /* ── GUARDRAIL DETAIL ────────────────────────────── */
+        .guardrail-detail {
+            margin-bottom: 1.25rem;
+        }
+
+        .guardrail-detail-toggle {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            font-size: .78rem;
+            color: var(--text-dim);
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+            padding: .3rem 0;
+            transition: color .18s;
+        }
+
+        .guardrail-detail-toggle:hover {
+            color: var(--inter);
+        }
+
+        .guardrail-detail-toggle .arrow {
+            transition: transform .2s;
+            font-size: .65rem;
+        }
+
+        .guardrail-detail-toggle.open .arrow {
+            transform: rotate(180deg);
+        }
+
+        .guardrail-detail-body {
+            display: none;
+            margin-top: .6rem;
+            padding: .75rem 1rem;
+            background: var(--inter-bg);
+            border: 1px solid var(--inter-border);
+            border-radius: 8px;
+            font-size: .78rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .guardrail-detail-body.open {
+            display: block;
+        }
+
+        .guardrail-detail-body ul {
+            padding-left: 1rem;
+        }
+
+        .guardrail-detail-body li {
+            margin-bottom: .3rem;
+        }
+
+        .guardrail-detail-body strong {
+            color: var(--inter);
+        }
+
+        /* ── GENERATE BUTTON ────────────────────────────── */
+        .generate-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: .875rem 2rem;
+            border-radius: 8px;
+            font-size: .98rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+            width: 100%;
+            box-shadow: 0 2px 8px rgba(124, 58, 237, .3);
+            font-family: inherit;
+        }
+
+        .generate-btn:hover {
+            background: var(--accent-dark);
+            box-shadow: 0 4px 16px var(--accent-glow);
+        }
+
+        .generate-btn:active {
+            transform: scale(.99);
+        }
+
+        .generate-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        /* ── OUTPUT ─────────────────────────────────────── */
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+
+        .output-header h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .output-box {
+            background: var(--output-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.2rem;
+            font-family: 'Roboto Mono', 'Consolas', 'Monaco', monospace;
+            font-size: .8rem;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            max-height: 480px;
+            overflow-y: auto;
+            color: #c8c8d8;
+        }
+
+        .output-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: .75rem;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+
+        .char-count {
+            font-size: .78rem;
+            color: var(--text-dim);
+            padding: .4rem .7rem;
+            background: var(--surface2);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .copy-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: .55rem 1.1rem;
+            border-radius: 6px;
+            font-size: .85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all .2s;
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            font-family: inherit;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent-dark);
+        }
+
+        .copy-btn.copied {
+            background: var(--green);
+        }
+
+        .warning {
+            color: var(--warning);
+            font-weight: 500;
+        }
+
+        /* ── FOOTER NOTE ────────────────────────────────── */
+        .footnote {
+            font-size: .72rem;
+            color: var(--text-dim);
+            text-align: center;
+            margin-top: 1.5rem;
+            line-height: 1.6;
+            padding: 0 1rem;
+        }
+
+        .footnote a {
+            color: var(--text-dim);
+            text-decoration: underline;
+        }
+
+        @media(max-width:600px) {
+            .modes {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.4rem;
+            }
+        }
+    
+.nlm-nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;padding:0 16px;height:40px;background:#080812;border-bottom:1px solid #1a1a30;font:500 11px/1 ui-monospace,monospace;gap:0;flex-shrink:0}
+.nlm-nav a{color:#44445e;text-decoration:none;padding:5px 9px;border-radius:3px;transition:color .12s,background .12s}
+.nlm-nav a:hover{color:#9090c0;background:#14142a}
+.nlm-nav .nlm-active{color:#a78bfa!important;background:#1a143a!important}
+.nlm-nav .nlm-home{color:#33334a;padding:5px 12px 5px 2px;margin-right:10px;border-right:1px solid #1a1a30;letter-spacing:.05em}
+.nlm-nav .nlm-home:hover{color:#6060a0;background:none!important}
+.nlm-nav .nlm-lang{margin-left:auto;display:flex;gap:2px;padding-left:10px;border-left:1px solid #1a1a30}
+.nlm-lang-btn{background:none;border:1px solid transparent;color:#44445e;font:500 10px/1 ui-monospace,monospace;padding:4px 7px;border-radius:3px;cursor:pointer;letter-spacing:.06em;transition:color .12s}
+.nlm-lang-btn:hover{color:#9090c0}
+.nlm-lang-btn.nlm-lang-on{color:#c8b060!important;border-color:#2a2418!important}
+
+/* Seletor PT/EN escondido: as tags XML e o system prompt canônico são
+   em português, e a Suite não tem versão EN — um usuário em inglês
+   receberia prompts EN sem system prompt correspondente. As strings
+   i18n.en seguem no código, intactas; só o acesso está fechado. */
+.nlm-nav .nlm-lang{display:none!important}
+
+.medidor{display:inline-flex;align-items:center;gap:9px;vertical-align:middle}
+.medidor .destino{font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;opacity:.75;white-space:nowrap}
+.medidor .barra{position:relative;width:110px;height:3px;border-radius:2px;background:rgba(128,128,128,.28);overflow:hidden}
+.medidor .barra i{position:absolute;top:0;bottom:0;left:0;background:currentColor}
+.medidor .numero{font-variant-numeric:tabular-nums;white-space:nowrap}
+.medidor.excesso{color:#b91c1c;font-weight:600}
+</style>
+    <style>:root {
+  --suite-ink: #17243a;
+  --suite-ink-2: #314158;
+  --suite-muted: #657186;
+  --suite-paper: #f6f3ec;
+  --suite-sheet: #fffdf8;
+  --suite-line: #d8d2c5;
+  --suite-accent: #245b78;
+  --suite-accent-soft: #e4eef1;
+  --suite-success: #31715b;
+  --suite-danger: #a7443d;
+  --suite-radius: 8px;
+  --suite-shadow: 0 10px 30px rgba(25, 36, 48, .07);
+}
+
+html { color-scheme: light; scroll-behavior: smooth; }
+body {
+  background: var(--suite-paper) !important;
+  color: var(--suite-ink) !important;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  padding: 0 1rem 3rem !important;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(23,36,58,.025) 1px, transparent 1px);
+  background-size: 100% 32px;
+}
+
+.suite-shell { max-width: 1180px; margin: 0 auto 2.5rem; }
+.suite-nav {
+  min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  border-bottom: 1px solid var(--suite-line); color: var(--suite-ink);
+}
+.suite-brand { display: flex; align-items: center; gap: .75rem; color: inherit; text-decoration: none; }
+.suite-brand-mark {
+  width: 32px; height: 36px; display: grid; place-items: center; border: 1px solid var(--suite-ink);
+  border-radius: 2px 7px 7px 2px; font-family: Georgia, serif; font-weight: 700; font-size: .82rem;
+  box-shadow: inset 4px 0 0 var(--suite-accent-soft);
+}
+.suite-brand strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 1rem; }
+.suite-brand small { display: block; margin-top: 2px; color: var(--suite-muted); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; }
+.suite-links { display: flex; align-items: center; gap: .25rem; }
+.suite-links a, .suite-menu summary {
+  color: var(--suite-ink-2); text-decoration: none; padding: .55rem .7rem; border-radius: 5px;
+  font-size: .78rem; font-weight: 650; cursor: pointer; list-style: none;
+}
+.suite-links a:hover, .suite-links a:focus-visible, .suite-menu summary:hover { background: var(--suite-accent-soft); color: var(--suite-accent); }
+.suite-menu { position: relative; }
+.suite-menu summary::-webkit-details-marker { display: none; }
+.suite-menu[open] summary { background: var(--suite-accent-soft); color: var(--suite-accent); }
+.suite-menu-panel {
+  position: absolute; right: 0; top: calc(100% + .5rem); z-index: 30; min-width: 240px; padding: .45rem;
+  background: var(--suite-sheet); border: 1px solid var(--suite-line); border-radius: var(--suite-radius); box-shadow: var(--suite-shadow);
+}
+.suite-menu-panel a { display: block; }
+.suite-context { display: flex; align-items: center; gap: .65rem; margin-top: 1rem; color: var(--suite-muted); font-size: .75rem; }
+.suite-context span { color: var(--suite-accent); font-weight: 750; text-transform: uppercase; letter-spacing: .07em; }
+
+/* Shared form grammar; original selectors, IDs and behavior remain untouched. */
+.container, .wrap, .suite { width: min(100%, 980px) !important; max-width: 980px !important; margin-left: auto !important; margin-right: auto !important; }
+.header, .wrap > header, .page-header { text-align: left !important; margin-bottom: 1.75rem !important; padding: 0 !important; border: 0 !important; }
+.header h1, .wrap > header h1, .page-header h1 {
+  color: var(--suite-ink) !important; font-family: Georgia, "Times New Roman", serif !important;
+  font-size: clamp(1.8rem, 4vw, 2.65rem) !important; font-weight: 600 !important; letter-spacing: -.035em !important;
+}
+.header p, .subtitle, .page-header p { color: var(--suite-muted) !important; max-width: 720px; line-height: 1.6 !important; }
+.card, .wrap > section, #output-section {
+  background: var(--suite-sheet) !important; color: var(--suite-ink) !important; border: 1px solid var(--suite-line) !important;
+  border-radius: var(--suite-radius) !important; box-shadow: var(--suite-shadow) !important;
+}
+.card { margin-bottom: 1rem; }
+.wrap > section, #output-section { padding: 1.5rem !important; margin-bottom: 1rem !important; }
+label, .section-label, .exhibit-tag { color: var(--suite-ink-2) !important; letter-spacing: .045em; }
+input, textarea, select {
+  background: #fff !important; color: var(--suite-ink) !important; border: 1px solid #bfc5ca !important;
+  border-radius: 6px !important; min-height: 44px; font: inherit !important;
+}
+input:hover, textarea:hover, select:hover { border-color: #82909a !important; }
+input:focus, textarea:focus, select:focus { border-color: var(--suite-accent) !important; box-shadow: 0 0 0 3px rgba(36,91,120,.16) !important; outline: none !important; }
+button, [role="button"], .tab, .pill, .template-btn { min-height: 40px; }
+button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:focus-visible { outline: 3px solid rgba(36,91,120,.28) !important; outline-offset: 2px; }
+.generate-btn, button.generate, .btn-copy {
+  background: var(--suite-accent) !important; color: white !important; border-color: var(--suite-accent) !important;
+  border-radius: 6px !important; box-shadow: none !important;
+}
+.generate-btn:hover, button.generate:hover, .btn-copy:hover { background: #194862 !important; transform: translateY(-1px); }
+.generate-btn:disabled { background: #929ba3 !important; border-color: #929ba3 !important; cursor: not-allowed; }
+.copy-btn, button.copy, .btn-expand, .lang-btn { border-radius: 5px !important; }
+.output-box, #prompt-output, .ptext {
+  background: #f4f1e9 !important; color: #26364a !important; border-color: var(--suite-line) !important;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace !important; line-height: 1.7 !important;
+}
+.mode-card, .template-btn, .tab, .toggle-row, .guardrail-detail { border-radius: 6px !important; box-shadow: none !important; }
+.mode-card:hover, .template-btn:hover, .tab:hover { transform: none !important; border-color: var(--suite-accent) !important; }
+.mode-card.active, .template-btn.active, .tab.active { border-color: var(--suite-accent) !important; background: var(--suite-accent-soft) !important; color: var(--suite-ink) !important; }
+.guardrail-badge { border-radius: 4px !important; }
+.lang-switcher, .lang-switch { float: right; }
+.case-no, .eyebrow { color: var(--suite-accent) !important; }
+.suite .card { border-left: 4px solid var(--accent) !important; overflow: hidden; }
+.suite .card-header { padding: 1.25rem 1.35rem; }
+.suite .ptext { border: 0 !important; }
+.suite .fade-out { background: linear-gradient(to bottom, rgba(255,253,248,0), var(--suite-sheet)) !important; }
+
+@media (max-width: 700px) {
+  body { padding-inline: .75rem !important; }
+  .suite-nav { min-height: 58px; }
+  .suite-brand small, .suite-links > a:not(:first-child) { display: none; }
+  .suite-menu-panel { position: fixed; top: 62px; left: .75rem; right: .75rem; }
+  .suite-context { align-items: flex-start; }
+  .card, .wrap > section, #output-section { padding: 1rem !important; }
+  .suite .card { padding: 0 !important; }
+  .card-header { align-items: flex-start !important; flex-wrap: wrap; }
+  .card-header .btn-copy { width: 100%; justify-content: center; }
+  .exhibits { grid-template-columns: 1fr !important; }
+  .output-meta, .output-bar { gap: .75rem; flex-wrap: wrap; }
+  button, .generate-btn, button.generate { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+</style>
+    <script>document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[onclick]:not(button):not(a)').forEach((el) => {
+    if (!el.hasAttribute('tabindex')) el.tabIndex = 0;
+    if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+    el.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        el.click();
+      }
+    });
+  });
+  document.querySelectorAll('.suite-menu-panel a').forEach((link) => {
+    if (link.href === location.href) link.setAttribute('aria-current', 'page');
+  });
+});
+</script>
+<style id="oficina-unificado">
+/* Oficina NLM — camada "papel e petróleo". Bloco idêntico em index, suite,
+   dossie, lab, studio, editorial e revisao; ao alterar, replicar em todas. */
+.nlm-nav{background:var(--suite-sheet,#fffdf8)!important;border-bottom:1px solid var(--suite-line,#d8d2c5)!important;font:500 13px/1 Inter,ui-sans-serif,system-ui,sans-serif!important;height:44px!important;gap:2px!important}
+.nlm-nav a{color:var(--suite-muted,#657186)!important;padding:13px 10px 11px!important;border-radius:0!important;border-bottom:2px solid transparent;background:none!important}
+.nlm-nav a:hover{color:var(--suite-ink,#17243a)!important}
+.nlm-nav .nlm-active{color:var(--suite-accent,#245b78)!important;border-bottom-color:var(--suite-accent,#245b78)!important;background:none!important;font-weight:600}
+.nlm-nav .nlm-home{font:600 15px/1 Georgia,'Times New Roman',serif!important;color:var(--suite-ink,#17243a)!important;border-right:1px solid var(--suite-line,#d8d2c5)!important;padding:6px 14px 6px 2px!important;margin-right:8px!important;letter-spacing:0!important}
+.nlm-nav .nlm-clear{margin-left:auto;background:none;border:1px solid transparent;border-radius:5px;padding:5px 10px;font:500 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;color:var(--suite-muted,#657186);cursor:pointer;min-height:0}
+.nlm-nav .nlm-clear:hover{color:var(--suite-ink,#17243a);border-color:var(--suite-line,#d8d2c5)}
+.nlm-nav .nlm-clear.armado{color:var(--suite-danger,#a7443d);border-color:var(--suite-danger,#a7443d)}
+/* Celular: a barra rola dentro dela, e a página não rola para o lado */
+@media (max-width:600px){.nlm-nav{overflow-x:auto;scrollbar-width:none;padding:0 8px!important}.nlm-nav a,.nlm-nav .nlm-clear{white-space:nowrap;flex-shrink:0}.nlm-nav a{padding:13px 7px 11px!important}.nlm-nav .nlm-home{padding:6px 10px 6px 2px!important;margin-right:4px!important}}
+/* Laboratório */
+.template-btn,.template-btn.inter{background:var(--suite-sheet)!important;border-color:var(--suite-line)!important;color:var(--suite-ink)!important}
+.template-btn.active,.template-btn.inter.active{background:var(--suite-accent-soft)!important;border-color:var(--suite-accent)!important}
+.section-label.interdisciplinar{color:var(--suite-ink-2)!important}
+.section-label::after,.section-label.interdisciplinar::after{background:var(--suite-line)!important}
+.template-btn .format-tag{background:transparent!important;color:var(--suite-accent)!important;border-color:var(--suite-line)!important}
+.container{margin-top:1.5rem!important}
+.toggle-row{background:var(--suite-sheet)!important}
+.char-count{background:transparent!important;padding-left:0!important;color:var(--suite-muted)!important}
+.medidor:not(.excesso) .barra i{background:var(--suite-accent)!important}
+.toggle-row.on{background:var(--suite-accent-soft)!important;border-color:var(--suite-accent)!important}
+.toggle-switch.on{background:var(--suite-accent)!important}
+.generate-btn{box-shadow:none!important}
+/* Studio */
+.mode-card{background:var(--suite-sheet)!important;border-color:var(--suite-line)!important}
+.mode-card.active{background:var(--suite-accent-soft)!important;border-color:var(--suite-accent)!important}
+/* Dossiê: rótulos e botões em sans; só o prompt gerado fica monoespaçado */
+.wrap{--mono:Inter,ui-sans-serif,system-ui,sans-serif}
+/* Suite: um só acento, sem faixa colorida por cartão */
+.card.sp,.card.na,.card.rf{--accent:var(--suite-accent)!important;--tint:var(--suite-accent-soft)!important;border-left:1px solid var(--suite-line)!important}
+.card .icon{--tint:var(--suite-accent-soft)!important}
+.suite{margin-top:1.5rem!important}
+.chip{--c:var(--suite-accent)!important;--ct:var(--suite-accent-soft)!important}
+.hint{color:var(--suite-ink-2)!important}
+/* Interruptor "Responder no chat" (suite, dossie, lab, revisao) */
+.chat-env{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;color:var(--suite-ink-2,#3b4658);cursor:pointer;white-space:nowrap;user-select:none}
+.chat-env input{margin:0;width:14px;height:14px;accent-color:var(--suite-accent,#245b78);cursor:pointer}
+.chat-env[hidden]{display:none}
+</style>
+<style id="editorial">
+/* Página Editorial: passos de clique, pílulas e caixas por unidade. */
+[hidden]{display:none!important}
+.passo{margin-bottom:1.5rem}
+.passo[hidden],.bloco[hidden]{display:none!important}
+.passo-titulo{display:block;font-weight:600;font-size:.9rem;margin-bottom:.55rem;color:var(--suite-ink,#17243a)}
+.passo-titulo .n{color:var(--suite-accent,#245b78);margin-right:.35rem}
+.modes.editorial{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.pill{border:1px solid var(--suite-line,#d8d2c5);background:var(--suite-sheet,#fffdf8);color:var(--suite-ink,#17243a);border-radius:6px;padding:.5rem .95rem;font:inherit;font-size:.88rem;cursor:pointer;text-align:left}
+.pill:hover{border-color:var(--suite-accent,#245b78)}
+.pill.active{background:var(--suite-accent-soft,#e4eef1);border-color:var(--suite-accent,#245b78);font-weight:600}
+.pill small{display:block;font-weight:400;font-size:.76rem;color:var(--suite-muted,#657186);margin-top:.15rem}
+.dica{font-size:.82rem;color:var(--suite-muted,#657186);line-height:1.55;margin:.5rem 0 0}
+.restam{font-size:.8rem;color:var(--suite-muted,#657186);margin-top:.35rem;text-align:right}
+.restam.excesso{color:var(--suite-danger,#a7443d);font-weight:600}
+.bloco{margin-top:1.1rem}
+.bloco h3{font-size:.95rem;margin:0 0 .35rem}
+.unidades{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0}
+.unidade{border:1px solid var(--suite-line,#d8d2c5);background:var(--suite-sheet,#fffdf8);color:var(--suite-ink,#17243a);border-radius:5px;padding:.35rem .65rem;font:inherit;font-size:.82rem;cursor:pointer;max-width:100%;text-align:left;overflow-wrap:anywhere;min-height:36px}
+.unidade.active{background:var(--suite-accent-soft,#e4eef1);border-color:var(--suite-accent,#245b78);font-weight:600}
+.acoes{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.acoes .pill{padding:.35rem .75rem;font-size:.82rem}
+.saida-unidade{border:1px solid var(--suite-line,#d8d2c5);border-radius:6px;margin-top:.5rem;background:var(--suite-sheet,#fffdf8)}
+.saida-unidade summary{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .8rem;padding:.55rem .75rem;cursor:pointer;list-style:none}
+.saida-unidade summary::-webkit-details-marker{display:none}
+.saida-unidade summary .rotulo{flex:1 1 200px;min-width:0;font-size:.88rem;font-weight:500;overflow-wrap:anywhere}
+.saida-unidade summary .rotulo::before{content:'▸ ';color:var(--suite-muted,#657186)}
+.saida-unidade[open] summary .rotulo::before{content:'▾ '}
+.saida-unidade .output-box{margin:0 .75rem .75rem}
+.copy-btn.mini{padding:.4rem .8rem;font-size:.8rem}
+#lista{min-height:110px;font-family:'Roboto Mono',Consolas,monospace;font-size:.82rem}
+@media (max-width:520px){.medidor .barra{width:60px}.saida-unidade summary .rotulo{flex-basis:100%}}
+</style>
+</head>
+
+<body>
+<nav class="nlm-nav"><a class="nlm-home" href="index.html">Oficina ↗</a><a href="suite.html">Suite</a><a href="dossie.html">Dossiê</a><a href="lab.html">Lab</a><a href="studio.html">Studio</a><a href="editorial.html" class="nlm-active">Editorial</a><button class="nlm-clear" type="button" onclick="limparCampos(this)" title="Apaga o texto digitado nesta página">Limpar campos</button></nav>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>Editorial</h1>
+            <p>Uma obra examinada pelas suas divisões: parte, capítulo, seção, subseção</p>
+            <div class="guardrail-badge">
+                <span class="dot"></span>
+                <span>Todo prompt cabe em 4.000 caracteres, com os guardrails dentro</span>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <div class="passo" id="passo-artefato">
+                <span class="passo-titulo"><span class="n">1</span>Artefato</span>
+                <div class="modes editorial" id="gradeArtefatos"></div>
+            </div>
+
+            <div class="passo" id="passo-nivel" hidden>
+                <span class="passo-titulo"><span class="n">2</span>Nível da divisão</span>
+                <div class="pills" id="pillsNivel"></div>
+                <p class="dica" id="dicaNivel"></p>
+            </div>
+
+            <div class="passo" id="passo-modo" hidden>
+                <span class="passo-titulo"><span class="n">3</span>Quem define as unidades</span>
+                <div class="pills" id="pillsModo"></div>
+            </div>
+
+            <div class="passo" id="passo-foco" hidden>
+                <label for="foco" class="passo-titulo"><span class="n" id="nFoco">4</span>Foco <span class="sublabel">(opcional: ângulo, termo, debate, ou o nome da obra se o notebook tiver outras fontes)</span></label>
+                <textarea id="foco" rows="3" placeholder="Ex.: acompanhar o conceito de lugar; ler com atenção às fontes que o autor critica…"></textarea>
+                <div class="restam" id="restam"></div>
+            </div>
+
+        </div>
+
+        <div class="card" id="cartaoSaida" hidden>
+            <div id="saidaPrincipal"></div>
+            <div class="bloco" id="etapa2" hidden>
+                <h3><label for="lista">Etapa 2 · cole aqui a lista que o chat devolveu</label></h3>
+                <textarea id="lista" rows="6" placeholder="1 | Título do capítulo&#10;2 | Outro capítulo&#10;…"></textarea>
+                <div id="unidadesArea"></div>
+                <div id="saidasUnidades"></div>
+            </div>
+        </div>
+
+        <p class="footnote">
+            Guardrails da Oficina (Roig, 2026; Kalai et al., 2025), os mesmos do Studio.<br>
+            O teto é 4.000 em todos os prompts desta página, inclusive os do Studio (que aceita 5.000), para sobrar espaço ao foco.
+        </p>
+
+    </div>
+
+    <script>
+/* ── Destino do prompt e guardrails ───────────────────────────────────
+   Origem canônica dos guardrails: suite.html, const SP.
+   O painel Studio do NotebookLM não herda o campo Custom Instructions e
+   roda outro modelo, mais rápido e de qualidade inferior. Prompts com
+   destino "studio" carregam os guardrails inline; prompts com destino
+   "chat" os herdam do system prompt e não devem repeti-los.
+   Cópia replicada em dossie.html, lab.html, studio.html e editorial.html:
+   as páginas são standalone, sem build. Ao editar uma, edite as quatro. */
+const CITACAO_ESCRITA=`<citacao>Abra com a seção Fontes: uma linha por fonte usada, ETIQUETA — nome-arquivo.ext, cap. X(.Y). A etiqueta é o sobrenome do autor em maiúsculas, ou palavras do título quando não houver autor, e não muda. No corpo, cada afirmação leva ETIQUETA [n] na mesma frase, sem repetir o arquivo. Se o texto usar mais de um capítulo da mesma fonte, acrescente o capítulo: ETIQUETA, cap. X [n]. Nunca remova o [n]: é ele que gera o link clicável. Em trecho contínuo da mesma fonte, cite só na primeira frase.</citacao>`;
+
+/* Em áudio não há índice clicável nem seção a consultar: a atribuição precisa
+   caber na fala, ou o apresentador lê "colchete um" em voz alta. */
+const CITACAO_FALADA=`<citacao>Nomeie a fonte em voz alta quando a procedência mudar: "no livro de Setiya", "no relatório sobre o fígado". Não leia nome de arquivo, capítulo nem índice numérico: em áudio viram ruído.</citacao>`;
+
+function guardrails(falada){return `<guardrails>
+${falada?CITACAO_FALADA:CITACAO_ESCRITA}
+
+<inferencia>Apresente a posição de cada fonte separadamente antes de qualquer síntese. Toda conexão que você constrói entre elas é marcada como sua: "Infiro X juntando A e B; nenhuma fonte afirma isso diretamente."${falada?'':' Vale sobretudo em tabelas, onde a inferência se disfarça de dado.'}</inferencia>
+
+<divergencia>Preserve o conflito entre fontes. Ele é o achado, não um problema a resolver.</divergencia>
+
+<lacuna>"As fontes não abordam este ponto" é resposta válida. Não preencha silêncio com suposição, nem trate ausência como falsidade.</lacuna>
+
+<incerteza>Quantifique evidência fraca em vez de suavizá-la. Sem "provavelmente", sem "é razoável supor".</incerteza>${falada?'':`
+
+<bibliografia>Não fabrique DOI, página, editora, cidade, ano ou ISBN ausente da fonte. Campo ausente é marcado como ausente.</bibliografia>`}
+</guardrails>`;}
+
+/* Fidelidade: a ressalva que a fonte não traz é uma distorção dela. Vale
+   sempre, como o <estilo>, e não responde à chave de guardrails. A cláusula
+   final evita que ela anule os templates que pedem crítica. Mesma regra no
+   SP da suite.html, para os prompts que vão ao chat. */
+const FIDELIDADE=`<fidelidade>
+Reconstrua o argumento de cada fonte com a força que o autor lhe deu, até as conclusões dele e no tom dele.
+Não acrescente ressalva, "outro lado" nem aviso de controvérsia que a fonte não traga: equilibrá-la com o que ela não diz é distorcê-la.
+Crítica, quando pedida, vem depois da reconstrução, marcada como sua.
+</fidelidade>`;
+
+const ESTILO=`<estilo>
+Clareza jornalística: frases diretas, palavras comuns, verbos concretos.
+Cada parágrafo cumpre uma função: atribuir, comparar, contestar, demonstrar ou declarar um limite.
+Corte dramatização, título grandioso, jargão dispensável, antítese de efeito e conclusão de impacto.
+Analogia, metáfora e comparação só entram quando estão na própria fonte, atribuídas a ela. Não invente imagem didática: nada de raio X, iceberg, quebra-cabeça ou receita de bolo.
+Elimine toda frase cuja retirada não altere a informação, a evidência ou o raciocínio.
+</estilo>`;
+
+/* Em áudio não há parágrafo nem título: as regras de economia do texto
+   escrito saem, e ficam as que valem para a fala. */
+const ESTILO_FALADO=`<estilo>
+Clareza jornalística: frases diretas, palavras comuns, verbos concretos.
+Corte dramatização, jargão dispensável, antítese de efeito e conclusão de impacto.
+Analogia, metáfora e comparação só entram quando estão na própria fonte, atribuídas a ela. Não invente imagem didática: nada de raio X, iceberg, quebra-cabeça ou receita de bolo.
+</estilo>`;
+
+const TETOS={custom:10000,chat:4000,studio:5000};
+const DESTINO_ROTULO={custom:'Custom Instructions',chat:'Chat principal',studio:'Painel Studio'};
+
+/* Medidor de destino e consumo do teto. Devolve HTML para um único elemento,
+   para não exigir marcação nova em cada página. */
+function medidorHtml(n,destino){
+  const teto=TETOS[destino],pct=Math.min(100,Math.round(n/teto*100));
+  return `<span class="medidor${n>teto?' excesso':''}">`
+    +`<span class="destino">${DESTINO_ROTULO[destino]}</span>`
+    +`<span class="barra"><i style="width:${pct}%"></i></span>`
+    +`<span class="numero">${n.toLocaleString('pt-BR')} / ${teto.toLocaleString('pt-BR')}</span>`
+    +`</span>`;
+}
+
+/* <fidelidade> e <estilo> acompanham sempre o destino Studio: o estilo barra
+   a analogia inventada, a fidelidade barra a ressalva inventada, e desligar
+   guardrails para ganhar espaço não deve devolvê-las. Só o bloco epistêmico
+   responde à chave. Em áudio o bloco epistêmico perde a bibliografia e a
+   menção a tabelas, que não existem na fala. */
+function comGuardrails(corpo,destino,opcoes){
+  const o=opcoes||{};
+  if(destino!=='studio')return corpo.trimEnd();
+  const partes=[corpo.trimEnd()];
+  if(o.epistemico!==false)partes.push(guardrails(o.falada===true));
+  partes.push(FIDELIDADE,o.falada===true?ESTILO_FALADO:ESTILO);
+  return partes.join('\n\n');
+}
+
+/* ── Página Editorial ──────────────────────────────────────────────────
+   Uma obra examinada pelas suas divisões. Três caminhos:
+   - rápido: um prompt ao chat, que lê o sumário e cria um artefato por
+     unidade no Studio (o <modelo> leva os guardrails, porque o artefato
+     não herda as Custom Instructions);
+   - passo a passo: o chat só lista as unidades; a lista colada vira
+     botões, e cada unidade marcada ganha um prompt direto do Studio;
+   - sumário analítico: um prompt só, direto do Studio, para a obra toda.
+   Regra de Walker (21/11): todo prompt ≤ 4.000; a base de cada
+   combinação ≤ 3.500, para sobrar espaço ao foco. */
+const LIMITE = 4000;
+
+const ARTEFATOS = [
+  {id:'resumo', icon:'📋', nome:'Resumo', raiz:'resumo',
+   desc:'O que a unidade afirma, como argumenta, o que deixa em aberto',
+   molde:[
+    '<afirma>A tese e as afirmações principais da unidade, na ordem em que aparecem.</afirma>',
+    '<argumenta>Como as sustenta: os passos do argumento, os exemplos e os autores que mobiliza.</argumenta>',
+    '<em_aberto>O que a unidade deixa sem resposta ou adia para outra parte da obra.</em_aberto>'
+   ].join('\n')},
+  {id:'guia', icon:'📚', nome:'Guia de Estudo', raiz:'guia_de_estudo',
+   desc:'Perguntas de autoavaliação, conceitos e passagens a reler',
+   molde:[
+    '<perguntas n="8">Resposta curta, gabarito à parte; cada resposta indica a passagem que a sustenta.</perguntas>',
+    '<conceitos>Os termos centrais no sentido que a unidade lhes dá, não no genérico do campo. Sem definição explícita: diga que não há.</conceitos>',
+    '<reler>3 a 5 passagens a reler, cada uma com uma linha sobre por que importa.</reler>'
+   ].join('\n')},
+  {id:'sumario', icon:'🗂️', nome:'Sumário analítico', raiz:'sumario_analitico', unico:true,
+   desc:'A obra inteira: 2 a 3 linhas por unidade sobre o que ela faz no argumento',
+   molde:n=>[
+    `<unidades>Percorra ${n.art} da obra, na ordem e com a numeração do livro. Trecho fora delas (prefácio, apêndice) entra inteiro, numa entrada.</unidades>`,
+    '<entrada>Número e título exato; depois 2 a 3 linhas sobre o que a unidade faz no argumento da obra: introduz, sustenta, objeta, aplica, conclui.</entrada>',
+    '<fecho>Ao fim, um parágrafo sobre como a obra se organiza, marcado como sua leitura.</fecho>'
+   ].join('\n')},
+  {id:'fichamento', icon:'🗒️', nome:'Fichamento', raiz:'fichamento',
+   desc:'Tese, conceitos, citações com [n] e comentário à parte',
+   molde:[
+    '<tese>A tese da unidade em 1 a 2 frases.</tese>',
+    '<conceitos>Os conceitos que ela mobiliza, como ela os define.</conceitos>',
+    '<citacoes>3 a 6 passagens literais, entre aspas e com [n], cada uma seguida do que mostra.</citacoes>',
+    '<comentario>À parte, sob o título "Comentário (inferência)": conexões e avaliação suas, separadas do que a obra diz.</comentario>'
+   ].join('\n')},
+  {id:'mapa', icon:'🧭', nome:'Mapa do argumento', raiz:'mapa_do_argumento',
+   desc:'Cada passo: o que afirma, de que depende, o que prepara',
+   molde:[
+    '<passos>Os movimentos do argumento, numerados na ordem do texto.</passos>',
+    '<cada_passo>Para cada um: afirma (o que sustenta); depende de (premissas, conceitos ou partes anteriores); prepara (o que abre adiante).</cada_passo>',
+    '<formato>Lista numerada ou tabela de três colunas. Dependência que o autor não declara: marque como inferência.</formato>'
+   ].join('\n')},
+];
+
+const NIVEIS = [
+  {id:'parte', nome:'Parte', sing:'parte', art:'as partes', ex:'II',
+   dica:'Ex.: Parte II. Para obras longas, em que cada parte reúne vários capítulos.'},
+  {id:'capitulo', nome:'Capítulo', sing:'capítulo', art:'os capítulos', ex:'3',
+   dica:'Ex.: capítulo 3.'},
+  {id:'secao', nome:'Seção', sing:'seção', art:'as seções', ex:'3.2',
+   dica:'Ex.: 3.2, a segunda seção do capítulo 3. São muitas unidades: o passo a passo deixa escolher quais.'},
+  {id:'subsecao', nome:'Subseção', sing:'subseção', art:'as subseções', ex:'3.2.1',
+   dica:'Ex.: 3.2.1. Só serve se o livro tiver subseções marcadas.'},
+];
+
+const MODOS = [
+  {id:'rapido', nome:'Rápido', desc:'o chat define as unidades e cria os artefatos'},
+  {id:'passo', nome:'Passo a passo', desc:'você confere a lista e escolhe as unidades'},
+];
+
+/* Com um livro só, "fontes" nos guardrails ficava ambíguo (handoff do
+   Gemini, 21/11): passa a incluir os autores que a obra discute. */
+const FONTE_UNICA = '<fonte_unica>A análise é de uma obra só. Nos guardrails, "fontes" inclui os autores e tradições que ela discute, apresentados como ela os apresenta. Na seção Fontes, só o arquivo da obra.</fonte_unica>';
+const ESCOPO_RAPIDO = '<escopo>Só a unidade deste artefato. Se ela remeter a outra parte da obra, diga que remete, sem resumi-la.</escopo>';
+
+function esc(value) { return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function escHtml(v) { return esc(v).replace(/"/g, '&quot;'); }
+function rotulo(u) { return u.num ? `${u.num} — ${u.tit}` : u.tit; }
+function chave(u) { return u.num + '|' + u.tit; }
+
+/* Corpo de um artefato: escopo, molde, fonte única e foco, sob a raiz. */
+function corpoArtefato(a, n, escopo, foco) {
+  const partes = [];
+  if (escopo) partes.push(escopo);
+  partes.push(typeof a.molde === 'function' ? a.molde(n) : a.molde, FONTE_UNICA);
+  if (foco) partes.push(`<foco>${esc(foco)}</foco>`);
+  return `<${a.raiz}>\n${partes.join('\n\n')}\n</${a.raiz}>`;
+}
+
+/* Passo a passo, etapa 2: um prompt direto do Studio para uma unidade. */
+function promptUnidade(a, n, u, foco) {
+  const escopo = `<escopo>Somente ${esc(rotulo(u))}. Se a unidade remeter a outra parte da obra, diga que remete, sem resumi-la.</escopo>`;
+  return comGuardrails(corpoArtefato(a, n, escopo, foco), 'studio');
+}
+
+/* Sumário analítico: um prompt direto do Studio para a obra toda. */
+function promptSumario(a, n, foco) {
+  return comGuardrails(corpoArtefato(a, n, '', foco), 'studio');
+}
+
+/* Rápido: despacho ao chat + o modelo que cada artefato deve seguir. */
+function promptRapido(a, n, foco) {
+  const despacho = [
+    `<tarefa>Crie no Studio um ${a.nome} por ${n.sing} da obra, na ordem do livro, conforme o <modelo>. Prefácio e apêndice contam como unidade.</tarefa>`,
+    `<nomes>"${a.nome} ${n.ex} — título exato".</nomes>`,
+    '<execucao>Agora, neste turno, sem plano prévio nem confirmação. Se não couber tudo, pare e diga qual é a próxima unidade; "continue" retoma dela.</execucao>',
+    '<repasse>Leve o <modelo> inteiro, com os guardrails, a cada artefato.</repasse>',
+    '<chat>No chat, uma linha por artefato.</chat>'
+  ].join('\n');
+  const modelo = comGuardrails(corpoArtefato(a, n, ESCOPO_RAPIDO, foco), 'studio');
+  return `<despacho>\n${despacho}\n</despacho>\n\n<modelo>\n${modelo}\n</modelo>`;
+}
+
+/* Passo a passo, etapa 1: o chat só lista as unidades. Vai ao chat, que
+   já tem os guardrails nas Custom Instructions; aqui não precisa deles. */
+function promptLista(n) {
+  return comGuardrails([
+    '<listar_sumario>',
+    `<tarefa>Liste ${n.art} desta obra, na ordem do livro.</tarefa>`,
+    `<formato>Uma linha por unidade: número | título exato (ex.: ${n.ex} | Título). Use a numeração do livro; se ele não numerar, numere pela posição. Trecho fora da numeração (prefácio, apêndice): — | título.</formato>`,
+    '<so_a_lista>Sem introdução, comentário, citação nem seção Fontes: só as linhas.</so_a_lista>',
+    '</listar_sumario>'
+  ].join('\n'), 'chat');
+}
+
+/* Lê a lista colada. Aceita "2.3 | Título", tabela markdown, "1. Título",
+   "Capítulo 3 — Título", "Parte II: Título", marcadores e negrito; tira os
+   índices [n]. Linha que não começa por número nem tem "|" é ignorada e
+   mostrada ao usuário, para que nada some sem aviso. */
+const PREFIXO = /^(?:parte|livro|cap[íi]tulo|cap\.|se[çc][ãa]o|subse[çc][ãa]o|§)\s*/i;
+function lerLista(texto) {
+  const unidades = [], ignoradas = [];
+  for (const linha of String(texto).split(/\r?\n/)) {
+    let l = linha.replace(/\[\d+(?:\s*[,–-]\s*\d+)*\]/g, '').replace(/\*\*|__|`/g, '').trim();
+    l = l.replace(/^[-*•·]\s+/, '').trim();                       // marcador de lista
+    if (!l) continue;
+    let num, tit, m;
+    if (l.includes('|')) {
+      if (/^[|\s:-]+$/.test(l)) continue;                       // separador de tabela
+      const cel = l.replace(/^\|/, '').replace(/\|$/, '').split('|').map(s => s.trim());
+      num = cel[0]; tit = cel.slice(1).filter(Boolean).join(' — ');
+      if (/^(n[úu]mero|n\.?º|#|n|unidade)$/i.test(num)) continue;          // cabeçalho de tabela
+      if (num.length > 24) { ignoradas.push(linha.trim()); continue; }
+    } else if ((m = l.match(/^((?:parte|livro|cap[íi]tulo|cap\.|se[çc][ãa]o|subse[çc][ãa]o|§)\s*)?([0-9]+(?:\.[0-9]+)*|[IVXLCDM]+)\b\.?\)?:?\s*(?:[—–-]\s*)?(.+)$/i))) {
+      if (!m[1] && /^[IVXLCDM]+$/i.test(m[2])) {                 // romano solto: exige separador
+        const resto = l.slice(m[2].length);
+        const ok = /^[.):]/.test(resto) || /^\s*[—–-]/.test(resto) || (m[2] === m[2].toUpperCase() && /^\s/.test(resto));
+        if (!ok) { ignoradas.push(linha.trim()); continue; }
+      }
+      num = m[2]; tit = m[3];
+    } else { ignoradas.push(linha.trim()); continue; }
+    num = num.replace(PREFIXO, '').replace(/[.):]+$/, '').trim();
+    if (/^[—–-]*$/.test(num)) num = '';
+    tit = tit.replace(/^[—–:.)\s-]+/, '').trim();
+    if (!tit) { ignoradas.push(linha.trim()); continue; }
+    unidades.push({num, tit});
+  }
+  return {unidades, ignoradas};
+}
+
+/* ── Estado e memória do navegador ── */
+const K = 'nblm.editorial';
+function ler(k) { try { return localStorage.getItem(K + '.' + k); } catch (e) { return null; } }
+function gravar(k, v) { try { localStorage.setItem(K + '.' + k, v); } catch (e) {} }
+const est = {artefato: null, nivel: null, modo: 'rapido', foco: '', lista: '', marcadas: []};
+const copiados = new Set();
+let PROMPTS = [];
+
+function artefatoAtual() { return ARTEFATOS.find(a => a.id === est.artefato) || null; }
+function nivelAtual() { return NIVEIS.find(n => n.id === est.nivel) || null; }
+function modoAtual() { const a = artefatoAtual(); return a && a.unico ? 'unico' : est.modo; }
+
+/* Os prompts da combinação atual. usaFoco marca os que levam o foco: são
+   eles que limitam o tamanho do foco. */
+function promptsAtuais(foco) {
+  const a = artefatoAtual(), n = nivelAtual();
+  if (!a || !n) return [];
+  const modo = modoAtual();
+  if (modo === 'unico') return [{id: 'sumario', texto: promptSumario(a, n, foco), destino: 'studio', usaFoco: true}];
+  if (modo === 'rapido') return [{id: 'rapido', texto: promptRapido(a, n, foco), destino: 'chat', usaFoco: true}];
+  const lista = lerLista(est.lista).unidades.filter(u => est.marcadas.includes(chave(u)));
+  return [{id: 'lista', texto: promptLista(n), destino: 'chat', usaFoco: false}]
+    .concat(lista.map(u => ({id: 'u:' + chave(u), unidade: u, texto: promptUnidade(a, n, u, foco), destino: 'studio', usaFoco: true})));
+}
+
+/* Quanto ainda cabe de foco: o maior prompt que leva o foco manda. Sem
+   unidade marcada, estima com um título de 100 caracteres. */
+function espacoFoco() {
+  /* Com o foco vazio, a etiqueta <foco></foco> ainda não está no prompt:
+     mede com um caractere, para contar a etiqueta, e devolve esse caractere. */
+  const f = est.foco || 'x', ajuste = est.foco ? 0 : 1;
+  const ps = promptsAtuais(f).filter(p => p.usaFoco);
+  if (ps.length) return {resta: LIMITE - Math.max(...ps.map(p => p.texto.length)) + ajuste, estimativa: false};
+  const a = artefatoAtual(), n = nivelAtual();
+  if (!a || !n) return null;
+  const t = promptUnidade(a, n, {num: n.ex, tit: 'x'.repeat(100)}, f).length;
+  return {resta: LIMITE - t + ajuste, estimativa: true};
+}
+
+function medidorPagina(n, destino) {
+  const pct = Math.min(100, Math.round(n / LIMITE * 100));
+  return `<span class="medidor${n > LIMITE ? ' excesso' : ''}">`
+    + `<span class="destino">${DESTINO_ROTULO[destino]}</span>`
+    + `<span class="barra"><i style="width:${pct}%"></i></span>`
+    + `<span class="numero">${n.toLocaleString('pt-BR')} / ${LIMITE.toLocaleString('pt-BR')}</span>`
+    + `</span>`;
+}
+
+function botaoCopiar(i, mini) {
+  const feito = copiados.has(PROMPTS[i].id);
+  return `<button type="button" class="copy-btn${mini ? ' mini' : ''}" data-i="${i}">${feito ? '✓ Copiado' : '📋 Copiar'}</button>`;
+}
+
+function blocoPrompt(i, titulo, dica) {
+  const p = PROMPTS[i];
+  return `<div class="bloco"><h3>${titulo}</h3><p class="dica">${dica}</p>`
+    + `<div class="output-box">${escHtml(p.texto)}</div>`
+    + `<div class="output-meta"><span class="char-count">${medidorPagina(p.texto.length, p.destino)}</span>${botaoCopiar(i)}</div></div>`;
+}
+
+/* ── Desenho da página ── */
+function el(id) { return document.getElementById(id); }
+
+function desenharEscolhas() {
+  const a = artefatoAtual(), n = nivelAtual();
+  el('gradeArtefatos').innerHTML = ARTEFATOS.map(x => `
+    <button type="button" class="mode-card${x.id === est.artefato ? ' active' : ''}" data-artefato="${x.id}">
+      <div class="mode-check">✓</div>
+      <div class="mode-icon">${x.icon}</div>
+      <div class="mode-name">${x.nome}</div>
+      <div class="mode-desc">${x.desc}</div>
+    </button>`).join('');
+  el('passo-nivel').hidden = !a;
+  el('pillsNivel').innerHTML = NIVEIS.map(x =>
+    `<button type="button" class="pill${x.id === est.nivel ? ' active' : ''}" data-nivel="${x.id}">${x.nome}</button>`).join('');
+  el('dicaNivel').textContent = n ? n.dica : '';
+  const temModo = a && n && !a.unico;
+  el('passo-modo').hidden = !temModo;
+  el('pillsModo').innerHTML = MODOS.map(x =>
+    `<button type="button" class="pill${x.id === est.modo ? ' active' : ''}" data-modo="${x.id}">${x.nome}<small>${x.desc}</small></button>`).join('');
+  el('nFoco').textContent = temModo ? '4' : '3';
+  el('passo-foco').hidden = !(a && n);
+}
+
+function desenharFoco() {
+  const e = espacoFoco(), r = el('restam');
+  if (!e) { r.textContent = ''; return; }
+  const ta = el('foco');
+  ta.maxLength = est.foco.length + Math.max(0, e.resta);
+  r.classList.toggle('excesso', e.resta < 0);
+  r.textContent = e.resta < 0
+    ? `Passou ${(-e.resta).toLocaleString('pt-BR')} caracteres do teto de 4.000: encurte o foco.`
+    : `Restam ${e.resta.toLocaleString('pt-BR')} caracteres para o foco` + (e.estimativa ? ' (estimativa para título de até 100 caracteres)' : '');
+}
+
+function desenharSaidas() {
+  const a = artefatoAtual(), n = nivelAtual(), cartao = el('cartaoSaida');
+  if (!a || !n) { cartao.hidden = true; PROMPTS = []; return; }
+  cartao.hidden = false;
+  const abertos = new Set([...document.querySelectorAll('.saida-unidade[open]')].map(d => d.dataset.id));
+  PROMPTS = promptsAtuais(est.foco);
+  const modo = modoAtual();
+  let html = '';
+  if (modo === 'unico') {
+    html = blocoPrompt(0, 'Prompt para o Studio',
+      `Cole no painel Studio, no campo de personalização de um relatório. Sai um documento só, com ${n.art} da obra.`);
+  } else if (modo === 'rapido') {
+    html = blocoPrompt(0, 'Prompt para o chat',
+      `Cole no chat do NotebookLM. Ele cria no Studio um ${a.nome} por ${n.sing}. Se parar antes do fim, escreva <b>continue</b>. Em um dos artefatos, "Ver comando e fontes" mostra se o modelo chegou inteiro.`);
+  } else {
+    html = blocoPrompt(0, 'Etapa 1 · prompt para o chat',
+      'Cole no chat. A resposta vem com uma linha por unidade; copie-a e cole na caixa da etapa 2.');
+  }
+  el('saidaPrincipal').innerHTML = html;
+  el('etapa2').hidden = modo !== 'passo';
+  if (modo === 'passo') desenharUnidades(a, abertos);
+}
+
+function desenharUnidades(a, abertos) {
+  const {unidades, ignoradas} = lerLista(est.lista);
+  const marcadas = unidades.filter(u => est.marcadas.includes(chave(u)));
+  let info = '';
+  if (unidades.length) {
+    info = `<p class="dica">${unidades.length} unidade${unidades.length > 1 ? 's' : ''} lida${unidades.length > 1 ? 's' : ''}; ${marcadas.length} marcada${marcadas.length === 1 ? '' : 's'}.</p>`
+      + `<div class="acoes"><button type="button" class="pill" data-acao="todas">Marcar todas</button><button type="button" class="pill" data-acao="nenhuma">Desmarcar todas</button></div>`
+      + `<div class="unidades">${unidades.map((u, i) =>
+          `<button type="button" class="unidade${est.marcadas.includes(chave(u)) ? ' active' : ''}" data-u="${i}">${escHtml(rotulo(u))}</button>`).join('')}</div>`;
+  } else if (est.lista.trim()) {
+    info = '<p class="dica">Nenhuma unidade reconhecida. Cada linha precisa começar por número (ou trazer "número | título").</p>';
+  }
+  if (ignoradas.length) {
+    info += `<details class="dica"><summary>${ignoradas.length} linha${ignoradas.length > 1 ? 's' : ''} ignorada${ignoradas.length > 1 ? 's' : ''} (ver)</summary><pre>${escHtml(ignoradas.join('\n'))}</pre></details>`;
+  }
+  el('unidadesArea').innerHTML = info;
+  let saidas = '';
+  if (marcadas.length) {
+    saidas = `<p class="dica">Um prompt por unidade. Cole cada um no painel Studio, no campo de personalização de um relatório, e dê ao artefato o nome da unidade.</p>`;
+    PROMPTS.forEach((p, i) => {
+      if (!p.unidade) return;
+      saidas += `<details class="saida-unidade" data-id="${escHtml(p.id)}"${abertos.has(p.id) ? ' open' : ''}>`
+        + `<summary><span class="rotulo">${a.nome} ${escHtml(rotulo(p.unidade))}</span>`
+        + `<span class="char-count">${medidorPagina(p.texto.length, p.destino)}</span>${botaoCopiar(i, true)}</summary>`
+        + `<div class="output-box">${escHtml(p.texto)}</div></details>`;
+    });
+  } else if (unidades.length) {
+    saidas = '<p class="dica">Marque as unidades acima para gerar um prompt por unidade.</p>';
+  }
+  el('saidasUnidades').innerHTML = saidas;
+}
+
+function desenhar() { desenharEscolhas(); desenharSaidas(); desenharFoco(); }
+
+function copiar(i, btn) {
+  const p = PROMPTS[i];
+  if (!p) return;
+  navigator.clipboard.writeText(p.texto).then(() => {
+    copiados.add(p.id);
+    btn.classList.add('copied');
+    btn.textContent = '✓ Copiado';
+    setTimeout(() => btn.classList.remove('copied'), 1500);
+  }).catch(() => alert('Não foi possível copiar: selecione o texto e copie à mão.'));
+}
+
+/* ── Cliques e digitação ── */
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  if (b.classList.contains('copy-btn') && b.dataset.i !== undefined) {
+    ev.preventDefault(); ev.stopPropagation();
+    copiar(+b.dataset.i, b); return;
+  }
+  if (b.dataset.artefato) { est.artefato = b.dataset.artefato; gravar('artefato', est.artefato); }
+  else if (b.dataset.nivel) { est.nivel = b.dataset.nivel; gravar('nivel', est.nivel); }
+  else if (b.dataset.modo) { est.modo = b.dataset.modo; gravar('modo', est.modo); }
+  else if (b.dataset.u !== undefined) {
+    const u = lerLista(est.lista).unidades[+b.dataset.u], k = chave(u);
+    est.marcadas = est.marcadas.includes(k) ? est.marcadas.filter(x => x !== k) : est.marcadas.concat(k);
+    gravar('marcadas', JSON.stringify(est.marcadas));
+  } else if (b.dataset.acao) {
+    est.marcadas = b.dataset.acao === 'todas' ? lerLista(est.lista).unidades.map(chave) : [];
+    gravar('marcadas', JSON.stringify(est.marcadas));
+  } else return;
+  desenhar();
+});
+el('foco').addEventListener('input', (e) => { est.foco = e.target.value; gravar('foco', est.foco); desenharSaidas(); desenharFoco(); });
+el('lista').addEventListener('input', (e) => { est.lista = e.target.value; gravar('lista', est.lista); desenharSaidas(); desenharFoco(); });
+
+/* ── Início: recupera as escolhas guardadas ── */
+(function () {
+  const a = ler('artefato'), n = ler('nivel'), m = ler('modo');
+  if (ARTEFATOS.some(x => x.id === a)) est.artefato = a;
+  if (NIVEIS.some(x => x.id === n)) est.nivel = n;
+  if (MODOS.some(x => x.id === m)) est.modo = m;
+  est.foco = ler('foco') || '';
+  est.lista = ler('lista') || '';
+  try { const mk = JSON.parse(ler('marcadas') || '[]'); if (Array.isArray(mk)) est.marcadas = mk.map(String); } catch (e) {}
+  el('foco').value = est.foco;
+  el('lista').value = est.lista;
+  desenhar();
+})();
+    </script>
+<script id="oficina-limpar">
+/* Botão "Limpar campos" da barra de navegação. Idêntico em dossie, lab,
+   studio e revisao. Apaga só o texto digitado nesta página (e sua cópia guardada no
+   navegador); seleções de modo, template e chaves ficam como estão.
+   Primeiro clique arma, segundo confirma; desarma sozinho em 3 s. */
+window.limparCampos=function(btn){
+  const ROTULO='Limpar campos';
+  if(!btn.dataset.armado){
+    btn.dataset.armado='1';btn.textContent='Confirmar limpeza';btn.classList.add('armado');
+    btn._t=setTimeout(()=>{delete btn.dataset.armado;btn.textContent=ROTULO;btn.classList.remove('armado');},3000);
+    return;
+  }
+  clearTimeout(btn._t);delete btn.dataset.armado;btn.classList.remove('armado');
+  document.querySelectorAll('textarea, input[type="text"]').forEach(el=>{
+    el.value='';el.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  btn.textContent='Campos limpos';
+  setTimeout(()=>{btn.textContent=ROTULO;},1500);
+};
+</script>
+</body>
+
+</html>

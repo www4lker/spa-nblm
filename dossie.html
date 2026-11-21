@@ -637,7 +637,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:fo
 </script>
 <style id="oficina-unificado">
 /* Oficina NLM — camada "papel e petróleo". Bloco idêntico em index, suite,
-   dossie, lab, studio e revisao; ao alterar, replicar nas seis páginas. */
+   dossie, lab, studio, editorial e revisao; ao alterar, replicar em todas. */
 .nlm-nav{background:var(--suite-sheet,#fffdf8)!important;border-bottom:1px solid var(--suite-line,#d8d2c5)!important;font:500 13px/1 Inter,ui-sans-serif,system-ui,sans-serif!important;height:44px!important;gap:2px!important}
 .nlm-nav a{color:var(--suite-muted,#657186)!important;padding:13px 10px 11px!important;border-radius:0!important;border-bottom:2px solid transparent;background:none!important}
 .nlm-nav a:hover{color:var(--suite-ink,#17243a)!important}
@@ -646,6 +646,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:fo
 .nlm-nav .nlm-clear{margin-left:auto;background:none;border:1px solid transparent;border-radius:5px;padding:5px 10px;font:500 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;color:var(--suite-muted,#657186);cursor:pointer;min-height:0}
 .nlm-nav .nlm-clear:hover{color:var(--suite-ink,#17243a);border-color:var(--suite-line,#d8d2c5)}
 .nlm-nav .nlm-clear.armado{color:var(--suite-danger,#a7443d);border-color:var(--suite-danger,#a7443d)}
+/* Celular: a barra rola dentro dela, e a página não rola para o lado */
+@media (max-width:600px){.nlm-nav{overflow-x:auto;scrollbar-width:none;padding:0 8px!important}.nlm-nav a,.nlm-nav .nlm-clear{white-space:nowrap;flex-shrink:0}.nlm-nav a{padding:13px 7px 11px!important}.nlm-nav .nlm-home{padding:6px 10px 6px 2px!important;margin-right:4px!important}}
 /* Laboratório */
 .template-btn,.template-btn.inter{background:var(--suite-sheet)!important;border-color:var(--suite-line)!important;color:var(--suite-ink)!important}
 .template-btn.active,.template-btn.inter.active{background:var(--suite-accent-soft)!important;border-color:var(--suite-accent)!important}
@@ -696,7 +698,7 @@ function envelopeChat(texto,ligado,lang){
 </head>
 
 <body>
-<nav class="nlm-nav"><a class="nlm-home" href="index.html">Oficina ↗</a><a href="suite.html">Suite</a><a href="dossie.html" class="nlm-active">Dossiê</a><a href="lab.html">Lab</a><a href="studio.html">Studio</a><div class="nlm-lang"><button class="nlm-lang-btn nlm-lang-on" id="nlm-btn-pt" onclick="setLang('pt')">PT</button><button class="nlm-lang-btn" id="nlm-btn-en" onclick="setLang('en')">EN</button></div><button class="nlm-clear" type="button" onclick="limparCampos(this)" title="Apaga o texto digitado nesta página">Limpar campos</button></nav>
+<nav class="nlm-nav"><a class="nlm-home" href="index.html">Oficina ↗</a><a href="suite.html">Suite</a><a href="dossie.html" class="nlm-active">Dossiê</a><a href="lab.html">Lab</a><a href="studio.html">Studio</a><a href="editorial.html">Editorial</a><div class="nlm-lang"><button class="nlm-lang-btn nlm-lang-on" id="nlm-btn-pt" onclick="setLang('pt')">PT</button><button class="nlm-lang-btn" id="nlm-btn-en" onclick="setLang('en')">EN</button></div><button class="nlm-clear" type="button" onclick="limparCampos(this)" title="Apaga o texto digitado nesta página">Limpar campos</button></nav>
 <style>
 body{padding-top:0!important}
 .wrap{padding-top:1.5rem}
@@ -889,8 +891,8 @@ section{margin-bottom:2rem!important}
    roda outro modelo, mais rápido e de qualidade inferior. Prompts com
    destino "studio" carregam os guardrails inline; prompts com destino
    "chat" os herdam do system prompt e não devem repeti-los.
-   Cópia replicada em dossie.html, lab.html e studio.html: as páginas são
-   standalone, sem build. Ao editar uma, edite as três. */
+   Cópia replicada em dossie.html, lab.html, studio.html e editorial.html:
+   as páginas são standalone, sem build. Ao editar uma, edite as quatro. */
 const CITACAO_ESCRITA=`<citacao>Abra com a seção Fontes: uma linha por fonte usada, ETIQUETA — nome-arquivo.ext, cap. X(.Y). A etiqueta é o sobrenome do autor em maiúsculas, ou palavras do título quando não houver autor, e não muda. No corpo, cada afirmação leva ETIQUETA [n] na mesma frase, sem repetir o arquivo. Se o texto usar mais de um capítulo da mesma fonte, acrescente o capítulo: ETIQUETA, cap. X [n]. Nunca remova o [n]: é ele que gera o link clicável. Em trecho contínuo da mesma fonte, cite só na primeira frase.</citacao>`;
 
 /* Em áudio não há índice clicável nem seção a consultar: a atribuição precisa
