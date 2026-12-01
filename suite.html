@@ -295,6 +295,169 @@ function envelopeChat(texto,ligado,lang){
   return (OFICINA_AVISO_CHAT[lang]||OFICINA_AVISO_CHAT.pt)+'\n\n'+cerca+'xml\n'+texto.trim()+'\n'+cerca;
 }
 </script>
+<style id="oficina-idioma-css">
+/* Oficina NLM — botão de idioma. Bloco idêntico em todas as páginas. */
+.nlm-nav .nlm-idioma{margin-left:auto;background:none;border:1px solid transparent;border-radius:5px;padding:5px 8px;font:600 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.06em;color:var(--suite-muted,#657186);cursor:pointer;flex-shrink:0;min-height:0}
+.nlm-nav .nlm-idioma:hover,.nlm-nav .nlm-idioma:focus-visible{color:var(--suite-ink,#17243a);border-color:var(--suite-line,#d8d2c5)}
+.nlm-nav .nlm-idioma+.nlm-clear{margin-left:2px}
+/* Celular: a barra rola; o botão fica preso à direita, sempre à vista */
+@media (max-width:600px){.nlm-nav .nlm-idioma{position:sticky;right:0;z-index:1;background:var(--suite-sheet,#fffdf8);box-shadow:-10px 0 8px -4px var(--suite-sheet,#fffdf8)}}
+html.nlm-espera body{visibility:hidden}
+</style>
+<script id="oficina-idioma">
+/* Oficina NLM — idioma da interface. Bloco idêntico em todas as páginas;
+   ao alterar, replicar em todas.
+   O português é o texto original do HTML. O inglês vem do dicionário da
+   própria página (window.NLM_EN, frase em PT → frase em EN, e NLM_EN_RE
+   para frases com números ou nomes no meio). Só a interface muda: os
+   prompts gerados ficam em português, porque as tags XML e o system prompt
+   da Suite são em português; as áreas listadas em MANTER não são tocadas.
+   Idioma inicial: o que a pessoa escolheu (localStorage "nblm.lang"); sem
+   escolha, o fuso horário do navegador — fuso brasileiro abre em PT, outro
+   abre em EN. Nada sai do navegador para descobrir isso. */
+(function () {
+  var CHAVE = 'nblm.lang';
+  var FUSO_BR = /^(America\/(Sao_Paulo|Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande|Cuiaba|Eirunepe|Fortaleza|Maceio|Manaus|Noronha|Porto_Velho|Recife|Rio_Branco|Santarem|Porto_Acre)|Brazil\/)/;
+  var MANTER = 'script,style,textarea,pre,code,.ptext,.output-box,#prompt-output,#promptOutput,#outputBox,[data-nlm-manter]';
+  var ATRIBUTOS = ['placeholder', 'title', 'aria-label'];
+
+  function inicial() {
+    var s = null;
+    try { s = localStorage.getItem(CHAVE); } catch (e) {}
+    if (s === 'pt' || s === 'en') return s;
+    var fuso = '';
+    try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    return !fuso || FUSO_BR.test(fuso) ? 'pt' : 'en';
+  }
+
+  var idioma = inicial();
+  var raiz = document.documentElement;
+  window.NLM_LANG = idioma;
+  if (idioma === 'en') {
+    raiz.lang = 'en';
+    raiz.classList.add('nlm-espera');
+    setTimeout(function () { raiz.classList.remove('nlm-espera'); }, 1500);
+  }
+
+  function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+  /* Termos que se repetem em todas as páginas; o dicionário da página tem precedência. */
+  var COMUM = {
+    'Oficina ↗': 'Oficina ↗', 'Dossiê': 'Dossier',
+    'Limpar campos': 'Clear fields', 'Confirmar limpeza': 'Confirm clearing',
+    'Apaga o texto digitado nesta página': 'Erases the text typed on this page',
+    'Responder no chat': 'Answer in chat',
+    'Acrescenta um aviso para o chat responder ele mesmo, sem delegar ao Studio, e cerca o prompt com ```xml':
+      'Adds a note telling the chat to answer by itself, without handing off to the Studio, and fences the prompt with ```xml',
+    'Chat principal': 'Main chat', 'Painel Studio': 'Studio panel', 'Custom Instructions': 'Custom Instructions',
+    'Copiar': 'Copy', 'Copiado': 'Copied', 'Copiado!': 'Copied!', '📋 Copiar': '📋 Copy', '✓ Copiado': '✓ Copied',
+    'Erro': 'Error', '(opcional)': '(optional)'
+  };
+  var MILHAR = function (n) { return n.replace(/\./g, ','); };
+  var COMUM_RE = [
+    [/^(\d{1,3}(?:\.\d{3})*) \/ (\d{1,3}(?:\.\d{3})*)( caracteres)?$/, function (m, a, b, c) { return MILHAR(a) + ' / ' + MILHAR(b) + (c ? ' characters' : ''); }]
+  ];
+  function busca(d, k) { return d && Object.prototype.hasOwnProperty.call(d, k) ? d[k] : null; }
+  function termo(s) {
+    var t = busca(window.NLM_EN, s);
+    if (t == null) t = busca(COMUM, s);
+    return t == null ? s : t;
+  }
+  window.NLM_T = termo;
+
+  function traduz(texto) {
+    var k = norm(texto);
+    if (!k) return null;
+    var t = busca(window.NLM_EN, k);
+    if (t == null) t = busca(COMUM, k);
+    if (t != null) return t;
+    var re = (window.NLM_EN_RE || []).concat(COMUM_RE);
+    for (var i = 0; i < re.length; i++) {
+      var m = k.match(re[i][0]);
+      if (m) return typeof re[i][1] === 'function' ? re[i][1].apply(null, m) : k.replace(re[i][0], re[i][1]);
+    }
+    return null;
+  }
+
+  function manter(el) { return el && el.closest && el.closest(MANTER); }
+
+  function textoNo(no) {
+    if (manter(no.parentElement)) return;
+    var v = no.nodeValue, t = traduz(v);
+    if (t == null || t === norm(v)) return;
+    no.nodeValue = v.match(/^\s*/)[0] + t + v.match(/\s*$/)[0];
+  }
+
+  function atributos(el) {
+    for (var i = 0; i < ATRIBUTOS.length; i++) {
+      var a = el.getAttribute(ATRIBUTOS[i]);
+      if (a == null) continue;
+      var t = traduz(a);
+      if (t != null && t !== norm(a)) el.setAttribute(ATRIBUTOS[i], t);
+    }
+  }
+
+  function percorre(no) {
+    if (no.nodeType === 3) { textoNo(no); return; }
+    if (no.nodeType !== 1 || no.matches(MANTER) || no.classList.contains('nlm-idioma')) return;
+    atributos(no);
+    for (var c = no.firstChild; c; c = c.nextSibling) percorre(c);
+  }
+
+  function observa() {
+    new MutationObserver(function (lista) {
+      lista.forEach(function (m) {
+        if (m.type === 'characterData') textoNo(m.target);
+        else if (m.type === 'attributes') { if (!manter(m.target)) atributos(m.target); }
+        else m.addedNodes.forEach(function (n) { if (!manter(n.parentElement)) percorre(n); });
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATRIBUTOS });
+  }
+
+  function paraIngles() {
+    raiz.lang = 'en';
+    if (typeof window.NLM_UI === 'function') window.NLM_UI('en');
+    var t = traduz(document.title);
+    if (t) document.title = t;
+    percorre(document.body);
+    observa();
+    var alerta = window.alert;
+    window.alert = function (msg) { var t = traduz(String(msg)); return alerta.call(window, t == null ? msg : t); };
+  }
+
+  function botao() {
+    var nav = document.querySelector('.nlm-nav');
+    if (!nav) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'nlm-idioma';
+    function rotula() {
+      var outro = idioma === 'en' ? 'pt' : 'en';
+      b.textContent = outro.toUpperCase();
+      b.lang = outro === 'en' ? 'en' : 'pt-BR';
+      b.title = outro === 'en' ? 'Read in English' : 'Ler em português';
+      b.setAttribute('aria-label', b.title);
+    }
+    rotula();
+    b.addEventListener('click', function () {
+      var novo = idioma === 'en' ? 'pt' : 'en';
+      try { localStorage.setItem(CHAVE, novo); } catch (e) {}
+      // Voltar ao português recarrega: o HTML original é o português.
+      if (novo === 'pt') { location.reload(); return; }
+      idioma = window.NLM_LANG = 'en';
+      paraIngles();
+      rotula();
+    });
+    nav.insertBefore(b, nav.querySelector('.nlm-clear'));
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    botao();
+    if (idioma === 'en') {
+      try { paraIngles(); } finally { raiz.classList.remove('nlm-espera'); }
+    }
+  });
+})();
+</script>
 </head>
 <body>
 <nav class="nlm-nav"><a class="nlm-home" href="index.html">Oficina ↗</a><a href="suite.html" class="nlm-active">Suite</a><a href="dossie.html">Dossiê</a><a href="lab.html">Lab</a><a href="studio.html">Studio</a><a href="editorial.html">Editorial</a></nav>
@@ -1265,6 +1428,68 @@ refreshRf();
     if(localStorage.getItem(K+'.'+id+'_open')==='true'){const btn=document.getElementById(id+'-xb');if(btn)tog(id,btn);}
   });
 })();
+</script>
+<script id="oficina-en">
+/* Interface em inglês: frase em PT → frase em EN. Ver o bloco oficina-idioma. */
+window.NLM_EN = {
+  'Suite de Corpus — Oficina NotebookLM': 'Corpus Suite — Oficina NotebookLM',
+  'Passo 1 · uma vez': 'Step 1 · once',
+  'System prompt canônico': 'Canonical system prompt',
+  'Cole uma vez no campo': 'Paste once into the notebook’s',
+  'Personalizar': 'Customize',
+  'do notebook — define o comportamento base para todas as conversas': 'field — it sets the base behavior for every conversation',
+  'ver tudo': 'show all',
+  'recolher': 'collapse',
+  'Passo 2 · no chat': 'Step 2 · in the chat',
+  'Cole no': 'Paste into the notebook’s',
+  'chat': 'chat',
+  'do notebook — sozinho já é suficiente para auditar o corpus completo': '— on its own it is enough to audit the whole corpus',
+  'Passo 3 · opcional': 'Step 3 · optional',
+  'Refinamento pós-Analyser': 'Post-Analyser refinement',
+  'após o Analyser. Semear Discussões pode ser seguido por Auditar candidato; Mapear rotas, por Gerar guia.':
+    'after the Analyser. Seed Discussions can be followed by Audit candidate; Map routes, by Generate guide.',
+  'Entender o que tenho': 'Understand what I have',
+  'Produzir algo': 'Produce something',
+  'Limpar e organizar': 'Clean up and organize',
+  'Semear Discussões': 'Seed Discussions',
+  'Auditar candidato': 'Audit candidate',
+  'Mapear rotas': 'Map routes',
+  'Gerar guia': 'Generate guide',
+  'Handoff de infográfico': 'Infographic handoff',
+  'Revela padrões, tensões e perguntas que o corpus ainda não fez a si mesmo.':
+    'Reveals patterns, tensions and questions the corpus has not yet asked itself.',
+  'Aponta quais fontes sustentam argumento, citação ou estrutura de texto.':
+    'Points out which sources support an argument, a quotation or the structure of a text.',
+  'Sugere o que remover, consolidar ou separar em subcorpora.':
+    'Suggests what to remove, consolidate or split into subcorpora.',
+  'Gera candidatos exploratórios sem preencher papéis à força.':
+    'Generates exploratory candidates without forcing sources into roles.',
+  'Testa um candidato do 4A e prepara apenas os que passam para o Dossiê.':
+    'Tests a candidate from 4A and prepares only those that pass for the Dossier.',
+  'Mostra que práticas o corpus sustenta para a sua pergunta, inclusive as deduzidas da teoria, e onde as fontes discordam. Propõe rotas sem harmonizá-las.':
+    'Shows which practices the corpus supports for your question, including those deduced from theory, and where the sources disagree. Proposes routes without harmonizing them.',
+  'Transforma a rota escolhida no 5A num guia de autoavaliação para o leitor indicado, com a origem de cada item e as críticas do corpus.':
+    'Turns the route chosen in 5A into a self-assessment guide for the stated reader, with the origin of each item and the corpus’s criticisms.',
+  '5C, etapa seguinte do Gerar guia. Use na mesma conversa, depois do 5B. Ele converte o guia num bloco, no chat, para o modelo que vai montar o infográfico: copie a resposta ou use "Salvar na nota". Em conversa longa, cole antes no chat o guia do 5B.':
+    '5C, the step after Generate guide. Use it in the same conversation, after 5B. It turns the guide into a block, in the chat, for the model that will build the infographic: copy the answer or use "Save to note". In a long conversation, paste the 5B guide into the chat first.',
+  'Candidato do Refinamento 4A': 'Candidate from Refinement 4A',
+  'Informe o número do candidato gerado na mesma conversa do NotebookLM.': 'Enter the number of the candidate generated in the same NotebookLM conversation.',
+  'Informe o candidato do 4A.': 'Enter the 4A candidate.',
+  'Rota do Refinamento 5A': 'Route from Refinement 5A',
+  'Informe o número da rota escolhida no 5A, na mesma conversa do NotebookLM.': 'Enter the number of the route chosen in 5A, in the same NotebookLM conversation.',
+  'Informe a rota do 5A.': 'Enter the 5A route.',
+  'Sugerir artefatos do Studio no fim': 'Suggest Studio artifacts at the end',
+  'Desligado: o guia termina na etapa 6.': 'Off: the guide ends at step 6.',
+  'Mostra o botão do 5C.': 'Shows the 5C button.',
+  'Pergunta que o guia deve responder': 'Question the guide should answer',
+  'Uma pergunta prática, na sua formulação. As fontes que não a respondem ficam de fora.': 'A practical question, in your own words. Sources that do not answer it are left out.',
+  'Leitor do guia': 'Reader of the guide',
+  'Para quem o guia é escrito. Vazio: adulto leigo no assunto.': 'Who the guide is written for. Empty: an adult with no background in the subject.',
+  'Ex.: Como saber se estou usando IA de forma correta e não sabotando minhas funções cognitivas?': 'E.g.: How can I tell whether I am using AI properly and not undermining my cognitive functions?',
+  'Ex.: Estudante do ensino médio, 15 a 17 anos, sem formação no assunto.': 'E.g.: High-school student, 15 to 17 years old, with no background in the subject.',
+  'Escreva a pergunta que o guia deve responder.': 'Write the question the guide should answer.'
+};
+window.NLM_EN_RE = [];
 </script>
 </body>
 </html>

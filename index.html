@@ -110,6 +110,169 @@ body::before {
 .chat-env input{margin:0;width:14px;height:14px;accent-color:var(--suite-accent,#245b78);cursor:pointer}
 .chat-env[hidden]{display:none}
 </style>
+<style id="oficina-idioma-css">
+/* Oficina NLM — botão de idioma. Bloco idêntico em todas as páginas. */
+.nlm-nav .nlm-idioma{margin-left:auto;background:none;border:1px solid transparent;border-radius:5px;padding:5px 8px;font:600 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.06em;color:var(--suite-muted,#657186);cursor:pointer;flex-shrink:0;min-height:0}
+.nlm-nav .nlm-idioma:hover,.nlm-nav .nlm-idioma:focus-visible{color:var(--suite-ink,#17243a);border-color:var(--suite-line,#d8d2c5)}
+.nlm-nav .nlm-idioma+.nlm-clear{margin-left:2px}
+/* Celular: a barra rola; o botão fica preso à direita, sempre à vista */
+@media (max-width:600px){.nlm-nav .nlm-idioma{position:sticky;right:0;z-index:1;background:var(--suite-sheet,#fffdf8);box-shadow:-10px 0 8px -4px var(--suite-sheet,#fffdf8)}}
+html.nlm-espera body{visibility:hidden}
+</style>
+<script id="oficina-idioma">
+/* Oficina NLM — idioma da interface. Bloco idêntico em todas as páginas;
+   ao alterar, replicar em todas.
+   O português é o texto original do HTML. O inglês vem do dicionário da
+   própria página (window.NLM_EN, frase em PT → frase em EN, e NLM_EN_RE
+   para frases com números ou nomes no meio). Só a interface muda: os
+   prompts gerados ficam em português, porque as tags XML e o system prompt
+   da Suite são em português; as áreas listadas em MANTER não são tocadas.
+   Idioma inicial: o que a pessoa escolheu (localStorage "nblm.lang"); sem
+   escolha, o fuso horário do navegador — fuso brasileiro abre em PT, outro
+   abre em EN. Nada sai do navegador para descobrir isso. */
+(function () {
+  var CHAVE = 'nblm.lang';
+  var FUSO_BR = /^(America\/(Sao_Paulo|Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande|Cuiaba|Eirunepe|Fortaleza|Maceio|Manaus|Noronha|Porto_Velho|Recife|Rio_Branco|Santarem|Porto_Acre)|Brazil\/)/;
+  var MANTER = 'script,style,textarea,pre,code,.ptext,.output-box,#prompt-output,#promptOutput,#outputBox,[data-nlm-manter]';
+  var ATRIBUTOS = ['placeholder', 'title', 'aria-label'];
+
+  function inicial() {
+    var s = null;
+    try { s = localStorage.getItem(CHAVE); } catch (e) {}
+    if (s === 'pt' || s === 'en') return s;
+    var fuso = '';
+    try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    return !fuso || FUSO_BR.test(fuso) ? 'pt' : 'en';
+  }
+
+  var idioma = inicial();
+  var raiz = document.documentElement;
+  window.NLM_LANG = idioma;
+  if (idioma === 'en') {
+    raiz.lang = 'en';
+    raiz.classList.add('nlm-espera');
+    setTimeout(function () { raiz.classList.remove('nlm-espera'); }, 1500);
+  }
+
+  function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+  /* Termos que se repetem em todas as páginas; o dicionário da página tem precedência. */
+  var COMUM = {
+    'Oficina ↗': 'Oficina ↗', 'Dossiê': 'Dossier',
+    'Limpar campos': 'Clear fields', 'Confirmar limpeza': 'Confirm clearing',
+    'Apaga o texto digitado nesta página': 'Erases the text typed on this page',
+    'Responder no chat': 'Answer in chat',
+    'Acrescenta um aviso para o chat responder ele mesmo, sem delegar ao Studio, e cerca o prompt com ```xml':
+      'Adds a note telling the chat to answer by itself, without handing off to the Studio, and fences the prompt with ```xml',
+    'Chat principal': 'Main chat', 'Painel Studio': 'Studio panel', 'Custom Instructions': 'Custom Instructions',
+    'Copiar': 'Copy', 'Copiado': 'Copied', 'Copiado!': 'Copied!', '📋 Copiar': '📋 Copy', '✓ Copiado': '✓ Copied',
+    'Erro': 'Error', '(opcional)': '(optional)'
+  };
+  var MILHAR = function (n) { return n.replace(/\./g, ','); };
+  var COMUM_RE = [
+    [/^(\d{1,3}(?:\.\d{3})*) \/ (\d{1,3}(?:\.\d{3})*)( caracteres)?$/, function (m, a, b, c) { return MILHAR(a) + ' / ' + MILHAR(b) + (c ? ' characters' : ''); }]
+  ];
+  function busca(d, k) { return d && Object.prototype.hasOwnProperty.call(d, k) ? d[k] : null; }
+  function termo(s) {
+    var t = busca(window.NLM_EN, s);
+    if (t == null) t = busca(COMUM, s);
+    return t == null ? s : t;
+  }
+  window.NLM_T = termo;
+
+  function traduz(texto) {
+    var k = norm(texto);
+    if (!k) return null;
+    var t = busca(window.NLM_EN, k);
+    if (t == null) t = busca(COMUM, k);
+    if (t != null) return t;
+    var re = (window.NLM_EN_RE || []).concat(COMUM_RE);
+    for (var i = 0; i < re.length; i++) {
+      var m = k.match(re[i][0]);
+      if (m) return typeof re[i][1] === 'function' ? re[i][1].apply(null, m) : k.replace(re[i][0], re[i][1]);
+    }
+    return null;
+  }
+
+  function manter(el) { return el && el.closest && el.closest(MANTER); }
+
+  function textoNo(no) {
+    if (manter(no.parentElement)) return;
+    var v = no.nodeValue, t = traduz(v);
+    if (t == null || t === norm(v)) return;
+    no.nodeValue = v.match(/^\s*/)[0] + t + v.match(/\s*$/)[0];
+  }
+
+  function atributos(el) {
+    for (var i = 0; i < ATRIBUTOS.length; i++) {
+      var a = el.getAttribute(ATRIBUTOS[i]);
+      if (a == null) continue;
+      var t = traduz(a);
+      if (t != null && t !== norm(a)) el.setAttribute(ATRIBUTOS[i], t);
+    }
+  }
+
+  function percorre(no) {
+    if (no.nodeType === 3) { textoNo(no); return; }
+    if (no.nodeType !== 1 || no.matches(MANTER) || no.classList.contains('nlm-idioma')) return;
+    atributos(no);
+    for (var c = no.firstChild; c; c = c.nextSibling) percorre(c);
+  }
+
+  function observa() {
+    new MutationObserver(function (lista) {
+      lista.forEach(function (m) {
+        if (m.type === 'characterData') textoNo(m.target);
+        else if (m.type === 'attributes') { if (!manter(m.target)) atributos(m.target); }
+        else m.addedNodes.forEach(function (n) { if (!manter(n.parentElement)) percorre(n); });
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATRIBUTOS });
+  }
+
+  function paraIngles() {
+    raiz.lang = 'en';
+    if (typeof window.NLM_UI === 'function') window.NLM_UI('en');
+    var t = traduz(document.title);
+    if (t) document.title = t;
+    percorre(document.body);
+    observa();
+    var alerta = window.alert;
+    window.alert = function (msg) { var t = traduz(String(msg)); return alerta.call(window, t == null ? msg : t); };
+  }
+
+  function botao() {
+    var nav = document.querySelector('.nlm-nav');
+    if (!nav) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'nlm-idioma';
+    function rotula() {
+      var outro = idioma === 'en' ? 'pt' : 'en';
+      b.textContent = outro.toUpperCase();
+      b.lang = outro === 'en' ? 'en' : 'pt-BR';
+      b.title = outro === 'en' ? 'Read in English' : 'Ler em português';
+      b.setAttribute('aria-label', b.title);
+    }
+    rotula();
+    b.addEventListener('click', function () {
+      var novo = idioma === 'en' ? 'pt' : 'en';
+      try { localStorage.setItem(CHAVE, novo); } catch (e) {}
+      // Voltar ao português recarrega: o HTML original é o português.
+      if (novo === 'pt') { location.reload(); return; }
+      idioma = window.NLM_LANG = 'en';
+      paraIngles();
+      rotula();
+    });
+    nav.insertBefore(b, nav.querySelector('.nlm-clear'));
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    botao();
+    if (idioma === 'en') {
+      try { paraIngles(); } finally { raiz.classList.remove('nlm-espera'); }
+    }
+  });
+})();
+</script>
 </head>
 <body>
 
@@ -238,5 +401,51 @@ body::before {
 
 </div>
 
+<script id="oficina-en">
+/* Interface em inglês: frase em PT → frase em EN. Ver o bloco oficina-idioma. */
+window.NLM_EN = {
+  'Instrumentos acadêmicos para o NotebookLM. Configure o notebook na Suite, confronte fontes no Dossiê, aprofunde no Laboratório, gere os artefatos do painel Studio no Prompt Studio e examine uma obra pelas suas divisões no Editorial. Cada prompt indica o campo onde deve ser colado.':
+    'Academic tools for NotebookLM. Set up the notebook in the Suite, confront sources in the Dossier, go deeper in the Lab, generate Studio panel artifacts in the Prompt Studio, and examine a work division by division in the Editorial. Each prompt states the field where it should be pasted.',
+  'Suite de Corpus': 'Corpus Suite',
+  'system prompt em Custom Instructions; auditoria e refinamento no chat': 'system prompt in Custom Instructions; audit and refinement in the chat',
+  'Prepara o terreno antes de qualquer consulta. Configura o comportamento do NLM, audita e mapeia as fontes, gera prompts de refinamento com base no diagnóstico — e testa candidatos para o Dossiê.':
+    'Prepares the ground before any query. Sets NLM’s behavior, audits and maps the sources, generates refinement prompts from the diagnosis — and tests candidates for the Dossier.',
+  'Refinamento': 'Refinement',
+  'Auditar candidato': 'Audit candidate',
+  'CANDIDATOS APROVADOS NA SUITE ALIMENTAM O DOSSIÊ': 'CANDIDATES APPROVED IN THE SUITE FEED THE DOSSIER',
+  'Dossiê de Confronto': 'Confrontation Dossier',
+  '4.000 caracteres — herda o system prompt': '4,000 characters — inherits the system prompt',
+  'Confronto assimétrico estruturado entre fontes. Recebe candidatos da Suite ou opera de forma independente. Gera prompts de auditoria, debate e comparação com guardrails rigorosos.':
+    'Structured asymmetric confrontation between sources. Takes candidates from the Suite or works on its own. Generates audit, debate and comparison prompts with strict guardrails.',
+  'Auditoria': 'Audit',
+  'Matriz comparativa': 'Comparison matrix',
+  'Laboratório Acadêmico': 'Academic Lab',
+  '4.000 caracteres; Roteiro Podcast vai para o painel Studio': '4,000 characters; Podcast Script goes to the Studio panel',
+  'Análises profundas e sínteses interdisciplinares configuráveis. Templates especializados por tipo de análise — de cartografia conceitual a síntese multifonte com guardrails.':
+    'Configurable in-depth analyses and interdisciplinary syntheses. Specialized templates by type of analysis — from conceptual cartography to multi-source synthesis with guardrails.',
+  'Cartografia': 'Cartography',
+  'Tensão': 'Tension',
+  'Síntese': 'Synthesis',
+  'Dialética': 'Dialectics',
+  'Pontes': 'Bridges',
+  '5.000 caracteres — não herda o system prompt, guardrails vão no prompt': '5,000 characters — does not inherit the system prompt; guardrails go in the prompt',
+  'Formatos acadêmicos recorrentes com guardrails epistêmicos embutidos. Briefings, guias de estudo, ensaios — prontos para copiar e colar no NLM.':
+    'Recurring academic formats with built-in epistemic guardrails. Briefings, study guides, essays — ready to copy and paste into NLM.',
+  'Guia de estudo': 'Study guide',
+  'Ensaio': 'Essay',
+  'Guardrails ativos': 'Active guardrails',
+  'Chat ou painel Studio': 'Chat or Studio panel',
+  'até 4.000 caracteres em todo prompt; guardrails vão no prompt': 'up to 4,000 characters in every prompt; guardrails go in the prompt',
+  'Uma obra examinada pelas suas divisões: parte, capítulo, seção, subseção. O chat cria um artefato por unidade, ou você confere a lista e gera um prompt do Studio para cada uma.':
+    'A work examined through its divisions: part, chapter, section, subsection. The chat creates one artifact per unit, or you check the list and generate a Studio prompt for each one.',
+  'Resumo': 'Summary',
+  'Sumário analítico': 'Analytical outline',
+  'Fichamento': 'Reading notes',
+  'Mapa do argumento': 'Argument map',
+  'USO PESSOAL': 'PERSONAL USE',
+  'MELHORES RESPOSTAS · MELHORES ÁUDIOS': 'BETTER ANSWERS · BETTER AUDIO'
+};
+window.NLM_EN_RE = [];
+</script>
 </body>
 </html>

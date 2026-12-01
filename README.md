@@ -76,6 +76,13 @@ indicado do NotebookLM. As páginas não enviam nada a lugar nenhum: são HTML
 estático, sem servidor, e o texto digitado fica guardado só no seu navegador
 (`localStorage`). O botão "Limpar campos" o apaga.
 
+A interface tem versão em inglês: o botão `EN`/`PT` na barra de navegação
+troca o idioma, e a escolha vale para todas as páginas. Sem escolha feita, a
+página abre em português quando o fuso horário do navegador é brasileiro e em
+inglês nos demais; nada é consultado fora do navegador para isso. Só a
+interface muda de língua: os prompts gerados ficam sempre em português, porque
+as tags XML e o system prompt da Suite são em português.
+
 ## As regras que os prompts carregam
 
 As regras (*guardrails*) partem de dois trabalhos sobre alucinação:
