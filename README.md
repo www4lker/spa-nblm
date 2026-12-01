@@ -1,9 +1,11 @@
-# Oficina NLM
+# NBLM
 
 Páginas que montam prompts para o [NotebookLM](https://notebooklm.google.com),
 pensadas para leitura acadêmica de fontes: livros, artigos, transcrições.
 
 Site: https://nblm.walker.eco.br/
+
+Projeto pessoal, sem afiliação com o Google. NotebookLM é marca do Google.
 
 ## O que é o NotebookLM, e por que ele pede prompts próprios
 
@@ -22,7 +24,7 @@ O NotebookLM tem três lugares onde se escreve um prompt:
 | Chat | a pergunta de cada vez | 4.000 caracteres |
 | Painel Studio (relatórios, áudio, guias) | o pedido de um artefato | 5.000 caracteres |
 
-O ponto que organiza a Oficina: **as instruções personalizadas do chat não
+O ponto que organiza o NBLM: **as instruções personalizadas do chat não
 são herdadas pelo Studio.** Uma regra escrita só lá vale para as respostas do
 chat, mas não entra sozinha num relatório ou num áudio gerado no Studio.
 

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editorial · Oficina NLM</title>
+    <title>Editorial · NBLM</title>
     <style>
         :root {
             --bg: #1a1a2e;
@@ -674,7 +674,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:fo
 });
 </script>
 <style id="oficina-unificado">
-/* Oficina NLM — camada "papel e petróleo". Bloco idêntico em index, suite,
+/* NBLM — camada "papel e petróleo". Bloco idêntico em index, suite,
    dossie, lab, studio, editorial e revisao; ao alterar, replicar em todas. */
 .nlm-nav{background:var(--suite-sheet,#fffdf8)!important;border-bottom:1px solid var(--suite-line,#d8d2c5)!important;font:500 13px/1 Inter,ui-sans-serif,system-ui,sans-serif!important;height:44px!important;gap:2px!important}
 .nlm-nav a{color:var(--suite-muted,#657186)!important;padding:13px 10px 11px!important;border-radius:0!important;border-bottom:2px solid transparent;background:none!important}
@@ -750,7 +750,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:fo
 @media (max-width:520px){.medidor .barra{width:60px}.saida-unidade summary .rotulo{flex-basis:100%}}
 </style>
 <style id="oficina-idioma-css">
-/* Oficina NLM — botão de idioma. Bloco idêntico em todas as páginas. */
+/* NBLM — botão de idioma. Bloco idêntico em todas as páginas. */
 .nlm-nav .nlm-idioma{margin-left:auto;background:none;border:1px solid transparent;border-radius:5px;padding:5px 8px;font:600 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.06em;color:var(--suite-muted,#657186);cursor:pointer;flex-shrink:0;min-height:0}
 .nlm-nav .nlm-idioma:hover,.nlm-nav .nlm-idioma:focus-visible{color:var(--suite-ink,#17243a);border-color:var(--suite-line,#d8d2c5)}
 .nlm-nav .nlm-idioma+.nlm-clear{margin-left:2px}
@@ -759,7 +759,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:fo
 html.nlm-espera body{visibility:hidden}
 </style>
 <script id="oficina-idioma">
-/* Oficina NLM — idioma da interface. Bloco idêntico em todas as páginas;
+/* NBLM — idioma da interface. Bloco idêntico em todas as páginas;
    ao alterar, replicar em todas.
    O português é o texto original do HTML. O inglês vem do dicionário da
    própria página (window.NLM_EN, frase em PT → frase em EN, e NLM_EN_RE
@@ -796,7 +796,7 @@ html.nlm-espera body{visibility:hidden}
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
   /* Termos que se repetem em todas as páginas; o dicionário da página tem precedência. */
   var COMUM = {
-    'Oficina ↗': 'Oficina ↗', 'Dossiê': 'Dossier',
+    'NBLM ↗': 'NBLM ↗', 'Dossiê': 'Dossier',
     'Limpar campos': 'Clear fields', 'Confirmar limpeza': 'Confirm clearing',
     'Apaga o texto digitado nesta página': 'Erases the text typed on this page',
     'Responder no chat': 'Answer in chat',
@@ -915,7 +915,7 @@ html.nlm-espera body{visibility:hidden}
 </head>
 
 <body>
-<nav class="nlm-nav"><a class="nlm-home" href="index.html">Oficina ↗</a><a href="suite.html">Suite</a><a href="dossie.html">Dossiê</a><a href="lab.html">Lab</a><a href="studio.html">Studio</a><a href="editorial.html" class="nlm-active">Editorial</a><button class="nlm-clear" type="button" onclick="limparCampos(this)" title="Apaga o texto digitado nesta página">Limpar campos</button></nav>
+<nav class="nlm-nav"><a class="nlm-home" href="index.html">NBLM ↗</a><a href="suite.html">Suite</a><a href="dossie.html">Dossiê</a><a href="lab.html">Lab</a><a href="studio.html">Studio</a><a href="editorial.html" class="nlm-active">Editorial</a><button class="nlm-clear" type="button" onclick="limparCampos(this)" title="Apaga o texto digitado nesta página">Limpar campos</button></nav>
 
     <div class="container">
 
@@ -965,7 +965,7 @@ html.nlm-espera body{visibility:hidden}
         </div>
 
         <p class="footnote">
-            Guardrails da Oficina (Roig, 2026; Kalai et al., 2025), os mesmos do Studio.<br>
+            Guardrails do NBLM (Roig, 2026; Kalai et al., 2025), os mesmos do Studio.<br>
             O teto é 4.000 em todos os prompts desta página, inclusive os do Studio (que aceita 5.000), para sobrar espaço ao foco.
         </p>
 
@@ -1435,7 +1435,7 @@ window.limparCampos=function(btn){
 <script id="oficina-en">
 /* Interface em inglês: frase em PT → frase em EN. Ver o bloco oficina-idioma. */
 window.NLM_EN = {
-  'Editorial · Oficina NLM': 'Editorial · Oficina NLM',
+  'Editorial · NBLM': 'Editorial · NBLM',
   'Uma obra examinada pelas suas divisões: parte, capítulo, seção, subseção': 'A work examined through its divisions: part, chapter, section, subsection',
   'Todo prompt cabe em 4.000 caracteres, com os guardrails dentro': 'Every prompt fits in 4,000 characters, guardrails included',
   'Artefato': 'Artifact',
@@ -1467,7 +1467,7 @@ window.NLM_EN = {
   'Ex.: acompanhar o conceito de lugar; ler com atenção às fontes que o autor critica…': 'E.g.: follow the concept of place; read with attention to the sources the author criticizes…',
   'Etapa 2 · cole aqui a lista que o chat devolveu': 'Stage 2 · paste here the list the chat returned',
   '1 | Título do capítulo 2 | Outro capítulo …': '1 | Chapter title\n2 | Another chapter\n…',
-  'Guardrails da Oficina (Roig, 2026; Kalai et al., 2025), os mesmos do Studio.': 'Oficina guardrails (Roig, 2026; Kalai et al., 2025), the same as in the Studio.',
+  'Guardrails do NBLM (Roig, 2026; Kalai et al., 2025), os mesmos do Studio.': 'NBLM guardrails (Roig, 2026; Kalai et al., 2025), the same as in the Studio.',
   'O teto é 4.000 em todos os prompts desta página, inclusive os do Studio (que aceita 5.000), para sobrar espaço ao foco.': 'The cap is 4,000 for every prompt on this page, including the Studio ones (which accept 5,000), to leave room for the focus.',
   'Prompt para o Studio': 'Prompt for the Studio',
   'Prompt para o chat': 'Prompt for the chat',

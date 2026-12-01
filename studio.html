@@ -674,7 +674,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:fo
 });
 </script>
 <style id="oficina-unificado">
-/* Oficina NLM — camada "papel e petróleo". Bloco idêntico em index, suite,
+/* NBLM — camada "papel e petróleo". Bloco idêntico em index, suite,
    dossie, lab, studio, editorial e revisao; ao alterar, replicar em todas. */
 .nlm-nav{background:var(--suite-sheet,#fffdf8)!important;border-bottom:1px solid var(--suite-line,#d8d2c5)!important;font:500 13px/1 Inter,ui-sans-serif,system-ui,sans-serif!important;height:44px!important;gap:2px!important}
 .nlm-nav a{color:var(--suite-muted,#657186)!important;padding:13px 10px 11px!important;border-radius:0!important;border-bottom:2px solid transparent;background:none!important}
@@ -716,7 +716,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:fo
 .chat-env[hidden]{display:none}
 </style>
 <style id="oficina-idioma-css">
-/* Oficina NLM — botão de idioma. Bloco idêntico em todas as páginas. */
+/* NBLM — botão de idioma. Bloco idêntico em todas as páginas. */
 .nlm-nav .nlm-idioma{margin-left:auto;background:none;border:1px solid transparent;border-radius:5px;padding:5px 8px;font:600 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.06em;color:var(--suite-muted,#657186);cursor:pointer;flex-shrink:0;min-height:0}
 .nlm-nav .nlm-idioma:hover,.nlm-nav .nlm-idioma:focus-visible{color:var(--suite-ink,#17243a);border-color:var(--suite-line,#d8d2c5)}
 .nlm-nav .nlm-idioma+.nlm-clear{margin-left:2px}
@@ -725,7 +725,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:fo
 html.nlm-espera body{visibility:hidden}
 </style>
 <script id="oficina-idioma">
-/* Oficina NLM — idioma da interface. Bloco idêntico em todas as páginas;
+/* NBLM — idioma da interface. Bloco idêntico em todas as páginas;
    ao alterar, replicar em todas.
    O português é o texto original do HTML. O inglês vem do dicionário da
    própria página (window.NLM_EN, frase em PT → frase em EN, e NLM_EN_RE
@@ -762,7 +762,7 @@ html.nlm-espera body{visibility:hidden}
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
   /* Termos que se repetem em todas as páginas; o dicionário da página tem precedência. */
   var COMUM = {
-    'Oficina ↗': 'Oficina ↗', 'Dossiê': 'Dossier',
+    'NBLM ↗': 'NBLM ↗', 'Dossiê': 'Dossier',
     'Limpar campos': 'Clear fields', 'Confirmar limpeza': 'Confirm clearing',
     'Apaga o texto digitado nesta página': 'Erases the text typed on this page',
     'Responder no chat': 'Answer in chat',
@@ -881,7 +881,7 @@ html.nlm-espera body{visibility:hidden}
 </head>
 
 <body>
-<nav class="nlm-nav"><a class="nlm-home" href="index.html">Oficina ↗</a><a href="suite.html">Suite</a><a href="dossie.html">Dossiê</a><a href="lab.html">Lab</a><a href="studio.html" class="nlm-active">Studio</a><a href="editorial.html">Editorial</a><button class="nlm-clear" type="button" onclick="limparCampos(this)" title="Apaga o texto digitado nesta página">Limpar campos</button></nav>
+<nav class="nlm-nav"><a class="nlm-home" href="index.html">NBLM ↗</a><a href="suite.html">Suite</a><a href="dossie.html">Dossiê</a><a href="lab.html">Lab</a><a href="studio.html" class="nlm-active">Studio</a><a href="editorial.html">Editorial</a><button class="nlm-clear" type="button" onclick="limparCampos(this)" title="Apaga o texto digitado nesta página">Limpar campos</button></nav>
 <style>.lang-switch,.lang-btn-group,#btnEN,#btnPT{display:none!important}</style>
 
     
